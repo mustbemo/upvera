@@ -4,6 +4,12 @@ Monitor websites and HTTP APIs. Upvera runs scheduled checks, tracks uptime, ope
 
 **Live app:** [upvera-app.vercel.app](https://upvera-app.vercel.app)
 
+[![Upvera dashboard](./public/upvera.png)](https://upvera-app.vercel.app)
+
+<video src="./public/upvera.mp4" poster="./public/upvera.png" controls width="100%">
+  <a href="./public/upvera.mp4">Watch the demo video</a>
+</video>
+
 Built with Next.js, Neon (Postgres + Auth), and Upstash QStash for five-minute checks on Vercel Hobby. No VPS required.
 
 ## What you get
