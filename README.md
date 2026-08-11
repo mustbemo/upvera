@@ -172,7 +172,7 @@ The committed [`.env.example`](.env.example) is the source template. Set all req
 | `DATABASE_URL_UNPOOLED` | Alternative | Server secret | Alternative direct URL name emitted by Neon tooling; used when `DIRECT_URL` is absent. |
 | `NEON_AUTH_BASE_URL` | Yes | Server config | Managed Auth URL shown in the Neon Console for the branch/database. |
 | `NEON_AUTH_COOKIE_SECRET` | Yes | Server secret | Long random value used to sign the application's authentication cookie. |
-| `NEXT_PUBLIC_GITHUB_AUTH_ENABLED` | No | Browser-visible | Set to `true` only after the GitHub provider is configured in Neon Auth. Controls whether the GitHub button is rendered. |
+| `NEXT_PUBLIC_GITHUB_AUTH_ENABLED` | Legacy | Browser-visible | Kept for compatibility. GitHub sign-in is always shown; configure the provider in Neon Auth before using it. |
 | `CRON_SECRET` | Yes | Server secret | Independent bearer token protecting `GET /api/cron/check`. |
 | `QSTASH_TOKEN` | During scheduler setup | Server secret | QStash API token used only by the protected `/api/cron/setup` route to create or overwrite the five-minute schedule. |
 | `APP_URL` | Recommended | Server config | Canonical HTTPS production origin. Vercel's system production URL is used as a fallback. |

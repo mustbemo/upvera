@@ -8,7 +8,6 @@ import { GithubIcon as Github, Loading01Icon as Loader } from "hugeicons-react";
 
 export function RegisterForm() {
   const router = useRouter();
-  const githubEnabled = process.env.NEXT_PUBLIC_GITHUB_AUTH_ENABLED === "true";
   const [step, setStep] = useState<"account" | "verify">("account");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -82,7 +81,10 @@ export function RegisterForm() {
   return (
     <main className="min-h-screen bg-white px-5 py-8 text-[#163300]">
       <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold tracking-[-0.04em]">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#163300] text-sm font-bold text-[#9FE870]">U</span>
+        <svg aria-hidden="true" viewBox="0 0 64 64" className="h-10 w-10 shrink-0">
+          <rect width="64" height="64" rx="14" fill="#9FE870" />
+          <path d="M18 46 45 19M29 19h16v16" fill="none" stroke="#163300" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         Upvera
       </Link>
 
@@ -109,7 +111,7 @@ export function RegisterForm() {
           </form>
         )}
 
-        {step === "account" && githubEnabled && (
+        {step === "account" && (
           <><div className="my-7 flex items-center gap-4 text-xs text-[#727472] before:h-px before:flex-1 before:bg-[#D8DAD8] after:h-px after:flex-1 after:bg-[#D8DAD8]">or</div><button type="button" onClick={handleGithubSignup} disabled={isGithubLoading} className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#163300] bg-white text-base font-semibold text-[#163300] transition hover:bg-[#F2F4F2] disabled:opacity-60">{isGithubLoading ? <Loader className="h-5 w-5 animate-spin" /> : <Github className="h-5 w-5" />}Continue with GitHub</button></>
         )}
 

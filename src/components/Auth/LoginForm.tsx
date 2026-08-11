@@ -17,7 +17,6 @@ function LoginFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = safeCallbackUrl(searchParams.get("callbackUrl"));
-  const githubEnabled = process.env.NEXT_PUBLIC_GITHUB_AUTH_ENABLED === "true";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -60,7 +59,10 @@ function LoginFormContent() {
   return (
     <main className="min-h-screen bg-white px-5 py-8 text-[#163300]">
       <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold tracking-[-0.04em]">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#163300] text-sm font-bold text-[#9FE870]">U</span>
+        <svg aria-hidden="true" viewBox="0 0 64 64" className="h-10 w-10 shrink-0">
+          <rect width="64" height="64" rx="14" fill="#9FE870" />
+          <path d="M18 46 45 19M29 19h16v16" fill="none" stroke="#163300" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         Upvera
       </Link>
 
@@ -85,15 +87,11 @@ function LoginFormContent() {
           </button>
         </form>
 
-        {githubEnabled && (
-          <>
-            <div className="my-7 flex items-center gap-4 text-xs text-[#727472] before:h-px before:flex-1 before:bg-[#D8DAD8] after:h-px after:flex-1 after:bg-[#D8DAD8]">or</div>
-            <button type="button" onClick={handleGithubLogin} disabled={isGithubLoading} className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#163300] bg-white px-5 text-base font-semibold text-[#163300] transition hover:bg-[#F2F4F2] disabled:opacity-60">
-              {isGithubLoading ? <Loader className="h-5 w-5 animate-spin" /> : <Github className="h-5 w-5" />}
-              Continue with GitHub
-            </button>
-          </>
-        )}
+        <div className="my-7 flex items-center gap-4 text-xs text-[#727472] before:h-px before:flex-1 before:bg-[#D8DAD8] after:h-px after:flex-1 after:bg-[#D8DAD8]">or</div>
+        <button type="button" onClick={handleGithubLogin} disabled={isGithubLoading} className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#163300] bg-white px-5 text-base font-semibold text-[#163300] transition hover:bg-[#F2F4F2] disabled:opacity-60">
+          {isGithubLoading ? <Loader className="h-5 w-5 animate-spin" /> : <Github className="h-5 w-5" />}
+          Continue with GitHub
+        </button>
 
         <p className="mt-8 text-center text-sm text-[#5D5F5D]">New to Upvera? <Link href="/register" className="font-semibold text-[#163300] underline underline-offset-4">Create an account</Link></p>
       </section>
