@@ -159,7 +159,10 @@ function requestHeaders(
       const addresses = matchingAddresses.length > 0 ? matchingAddresses : target.addresses;
 
       if (addresses.length === 0) {
-        lookupCallback(new Error("No resolved addresses available") as NodeJS.ErrnoException);
+        lookupCallback(
+          new Error("No resolved addresses available") as NodeJS.ErrnoException,
+          "",
+        );
         return;
       }
 
