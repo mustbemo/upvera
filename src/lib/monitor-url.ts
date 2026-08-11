@@ -141,16 +141,35 @@ function requestHeaders(
   timeoutMs: number,
 ): Promise<{ status: number; location?: string }> {
   return new Promise((resolve, reject) => {
-    const selectedAddress = target.addresses[0];
     const lookupPinnedAddress: LookupFunction = (_hostname, options, callback) => {
-      const requestedFamily =
-        typeof options === "number" ? options : Number(options?.family || 0);
-      const address =
-        target.addresses.find(
-          (candidate) => !requestedFamily || candidate.family === requestedFamily,
-        ) ?? selectedAddress;
+      let lookupOptions = options;
+      let lookupCallback = callback;
 
-      callback(null, address.address, address.family);
+      if (typeof lookupOptions === "function") {
+        lookupCallback = lookupOptions;
+        lookupOptions = {};
+      }
+
+      const normalizedOptions =
+        typeof lookupOptions === "number" ? { family: lookupOptions } : lookupOptions ?? {};
+      const requestedFamily = Number(normalizedOptions.family || 0);
+      const matchingAddresses = target.addresses.filter(
+        (candidate) => !requestedFamily || candidate.family === requestedFamily,
+      );
+      const addresses = matchingAddresses.length > 0 ? matchingAddresses : target.addresses;
+
+      if (addresses.length === 0) {
+        lookupCallback(new Error("No resolved addresses available") as NodeJS.ErrnoException);
+        return;
+      }
+
+      if (normalizedOptions.all) {
+        lookupCallback(null, addresses);
+        return;
+      }
+
+      const [address] = addresses;
+      lookupCallback(null, address.address, address.family);
     };
 
     const client = target.url.protocol === "https:" ? https : http;
