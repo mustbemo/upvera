@@ -6,7 +6,10 @@ import { BlockList, isIP, type LookupFunction } from "node:net";
 const MAX_REDIRECTS = 5;
 const DEFAULT_TIMEOUT_MS = 10_000;
 
-const blockedAddresses = new BlockList();
+// Keep IPv4 and IPv6 rules in separate BlockLists. Node treats mixed-family
+// lists as one set, so an IPv4 check can match unrelated IPv6 subnets.
+const blockedIpv4Addresses = new BlockList();
+const blockedIpv6Addresses = new BlockList();
 
 [
   ["0.0.0.0", 8],
@@ -25,7 +28,7 @@ const blockedAddresses = new BlockList();
   ["224.0.0.0", 4],
   ["240.0.0.0", 4],
 ].forEach(([address, prefix]) =>
-  blockedAddresses.addSubnet(address as string, prefix as number, "ipv4"),
+  blockedIpv4Addresses.addSubnet(address as string, prefix as number, "ipv4"),
 );
 
 [
@@ -41,7 +44,7 @@ const blockedAddresses = new BlockList();
   ["fe80::", 10],
   ["ff00::", 8],
 ].forEach(([address, prefix]) =>
-  blockedAddresses.addSubnet(address as string, prefix as number, "ipv6"),
+  blockedIpv6Addresses.addSubnet(address as string, prefix as number, "ipv6"),
 );
 
 type ResolvedAddress = {
@@ -66,10 +69,11 @@ function normalizeHostname(hostname: string) {
 }
 
 function isBlockedAddress(address: ResolvedAddress) {
-  return blockedAddresses.check(
-    address.address,
-    address.family === 4 ? "ipv4" : "ipv6",
-  );
+  if (address.family === 4) {
+    return blockedIpv4Addresses.check(address.address, "ipv4");
+  }
+
+  return blockedIpv6Addresses.check(address.address, "ipv6");
 }
 
 async function resolvePublicAddresses(hostname: string): Promise<ResolvedAddress[]> {
