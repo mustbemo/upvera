@@ -8,14 +8,15 @@ import {
   ArrowRight01Icon as ArrowRight,
 } from "hugeicons-react";
 
-const features = [
-  {
-    icon: Clock,
-    title: "Flexible check intervals",
-    description:
-      "Run checks every minute or every hour — whatever matches how critical each service is to your business.",
-    bullets: ["HTTP and HTTPS", "Per-monitor timing", "Response time history"],
-  },
+const primaryFeature = {
+  icon: Clock,
+  title: "Flexible check intervals",
+  description:
+    "Run checks every minute or every hour — whatever matches how critical each service is to your business.",
+  bullets: ["HTTP and HTTPS", "Per-monitor timing", "Response time history"],
+};
+
+const secondaryFeatures = [
   {
     icon: Bell,
     title: "Alerts that reach you",
@@ -59,13 +60,13 @@ export function FeatureGrid() {
               <Clock className="h-6 w-6" aria-hidden="true" />
             </div>
             <h3 className="mt-8 text-2xl font-semibold tracking-[-0.03em] text-[#163300]">
-              {features[0].title}
+              {primaryFeature.title}
             </h3>
             <p className="mt-4 max-w-md text-base leading-7 text-[#163300]/80">
-              {features[0].description}
+              {primaryFeature.description}
             </p>
             <ul className="mt-8 space-y-3 border-t border-[#163300]/10 pt-8">
-              {features[0].bullets.map((item) => (
+              {primaryFeature.bullets.map((item) => (
                 <li
                   key={item}
                   className="flex items-center gap-2 text-sm font-medium text-[#163300]"
@@ -78,7 +79,7 @@ export function FeatureGrid() {
           </article>
 
           <div className="grid gap-5">
-            {features.slice(1).map((feature) => {
+            {secondaryFeatures.map((feature) => {
               const Icon = feature.icon;
               return (
                 <article
