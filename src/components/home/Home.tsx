@@ -1,13 +1,13 @@
 "use client";
 
-import HeroSection from "./HeroSection";
-import LivePreviewMockup from "./LivePreviewMockup";
-import HowItWorks from "./HowItWorks";
-import FeatureGrid from "./FeatureGrid";
+import { HeroSection } from "./HeroSection";
+import { LivePreviewMockup } from "./LivePreviewMockup";
+import { HowItWorks } from "./HowItWorks";
+import { FeatureGrid } from "./FeatureGrid";
 
-export default function Home() {
+export function Home() {
   return (
-    <main className="w-full overflow-hidden bg-[#F4F7F2] text-[#163300]">
+    <main className="w-full overflow-hidden bg-white text-[#0E0F0C]">
       <HeroSection />
       <LivePreviewMockup />
       <HowItWorks />
@@ -15,3 +15,5 @@ export default function Home() {
     </main>
   );
 }
+
+export default Home;

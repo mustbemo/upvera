@@ -3,77 +3,123 @@
 import Link from "next/link";
 import {
   Globe02Icon as Globe,
-  Shield01Icon as Shield,
-  FlashIcon as Flash,
+  Notification02Icon as Bell,
+  Clock01Icon as Clock,
   ArrowRight01Icon as ArrowRight,
 } from "hugeicons-react";
 
 const features = [
   {
-    icon: Flash,
-    eyebrow: "Detect",
-    title: "Checks that respect your pace",
-    description: "Set a practical interval for each service and track availability alongside real response times.",
-    accent: "bg-[#EAF6E3] text-[#163300]",
+    icon: Clock,
+    title: "Flexible check intervals",
+    description:
+      "Run checks every minute or every hour — whatever matches how critical each service is to your business.",
+    bullets: ["HTTP and HTTPS", "Per-monitor timing", "Response time history"],
   },
   {
-    icon: Shield,
-    eyebrow: "Understand",
-    title: "Incident history with context",
-    description: "Keep a durable record of failures and recoveries so recurring patterns are easier to spot.",
-    accent: "bg-[#FFF0EC] text-[#8A4B3D]",
+    icon: Bell,
+    title: "Alerts that reach you",
+    description:
+      "Telegram notifications fire when a check fails, so you are not stuck refreshing a dashboard.",
   },
   {
     icon: Globe,
-    eyebrow: "Communicate",
-    title: "A status page people can trust",
-    description: "Share a read-only service view that tells customers what is healthy without exposing your dashboard.",
-    accent: "bg-[#E5F7EF] text-[#2F7212]",
+    title: "Status pages for customers",
+    description:
+      "Publish a public page that shows what is up and what is not, without giving anyone dashboard access.",
   },
 ];
 
-export default function FeatureGrid() {
+export function FeatureGrid() {
   return (
-    <section className="bg-[#F4F7F2] py-24 sm:py-28">
+    <section className="bg-white py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#163300]">One operational loop</p>
-            <h2 className="mt-4 max-w-2xl font-heading text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#163300] sm:text-5xl">
-              Detect. Understand. Communicate.
+        <div className="mb-12 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <p className="text-sm font-semibold text-[#163300]">What you get</p>
+            <h2 className="mt-3 text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#163300] sm:text-5xl">
+              The essentials, nothing extra
             </h2>
           </div>
-          <Link href="/features/uptime-monitoring" className="group inline-flex items-center gap-2 text-sm font-semibold text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-4">
-            Explore monitoring <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          <Link
+            href="/features/uptime-monitoring"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-4"
+          >
+            Read about monitoring
+            <ArrowRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {features.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <article key={feature.title} className="group rounded-[1.5rem] border border-[#163300]/10 bg-white p-7 shadow-[0_8px_24px_rgba(22,51,0,.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(22,51,0,.1)]">
-                <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${feature.accent}`}>
-                  <Icon className="h-5 w-5" />
-                </div>
-                <p className="mt-8 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#657B69]">{feature.eyebrow}</p>
-                <h3 className="mt-2 font-heading text-xl font-semibold tracking-[-0.02em] text-[#163300]">{feature.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-[#56705D]">{feature.description}</p>
-              </article>
-            );
-          })}
+        <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+          <article className="rounded-[28px] bg-[#9FE870] p-8 lg:p-10">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/55 text-[#163300]">
+              <Clock className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h3 className="mt-8 text-2xl font-semibold tracking-[-0.03em] text-[#163300]">
+              {features[0].title}
+            </h3>
+            <p className="mt-4 max-w-md text-base leading-7 text-[#163300]/80">
+              {features[0].description}
+            </p>
+            <ul className="mt-8 space-y-3 border-t border-[#163300]/10 pt-8">
+              {features[0].bullets.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2 text-sm font-medium text-[#163300]"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#163300]" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <div className="grid gap-5">
+            {features.slice(1).map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <article
+                  key={feature.title}
+                  className="rounded-[28px] bg-[#F2F4F2] p-7 transition hover:bg-[#E9ECE9]"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#9FE870] text-[#163300]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold text-[#163300]">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#5D5F5D]">
+                    {feature.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-[#163300] px-7 py-8 text-white sm:flex-row sm:items-center sm:px-10">
+        <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[28px] bg-[#F2F4F2] px-7 py-8 sm:flex-row sm:items-center sm:px-10">
           <div>
-            <p className="font-heading text-2xl font-semibold tracking-[-0.02em]">Your first health check is a URL away.</p>
-            <p className="mt-1 text-sm text-[#DDF5D0]">Create a workspace, add an endpoint, and let the timeline begin.</p>
+            <p className="text-2xl font-semibold tracking-[-0.02em] text-[#163300]">
+              Ready to watch your first endpoint?
+            </p>
+            <p className="mt-1 text-sm text-[#5D5F5D]">
+              Sign up, add a URL, and your timeline starts on the next check.
+            </p>
           </div>
-          <Link href="/register" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#294F36] transition hover:bg-[#F1F8ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#163300]">
-            Start monitoring <ArrowRight className="h-4 w-4" />
+          <Link
+            href="/register"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#9FE870] px-6 py-3 text-sm font-semibold text-[#163300] transition hover:bg-[#8EE260] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2F4F2]"
+          >
+            Sign up free
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>
     </section>
   );
 }
+
+export default FeatureGrid;

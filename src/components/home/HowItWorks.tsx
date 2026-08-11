@@ -8,60 +8,69 @@ import {
 
 const steps = [
   {
-    number: "01",
-    title: "Point Upvera at a URL",
-    description: "Add a public website, API route, or health endpoint. Choose how often it should be checked.",
+    title: "Paste a URL",
+    description:
+      "Add any public endpoint — a homepage, API route, or /health check. Choose how frequently Upvera should hit it.",
     icon: LinkIcon,
   },
   {
-    number: "02",
-    title: "Choose where alerts land",
-    description: "Connect Telegram so the right person sees a failure as soon as it is confirmed.",
+    title: "Pick your alert channel",
+    description:
+      "Hook up Telegram in a few clicks. When a check fails, the message lands where your team already talks.",
     icon: Bell,
   },
   {
-    number: "03",
-    title: "Read the full timeline",
-    description: "Use response history and incident logs to see when a problem began, recovered, and repeated.",
+    title: "Follow the incident trail",
+    description:
+      "Each outage and recovery is timestamped with response details, so you can tell a blip from a real regression.",
     icon: Chart,
   },
 ];
 
-export default function HowItWorks() {
+export function HowItWorks() {
   return (
-    <section className="relative overflow-hidden bg-[#163300] py-24 text-white sm:py-28">
-      <div className="absolute inset-y-0 right-0 w-1/2 signal-grid opacity-20" />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-8 lg:grid-cols-[.72fr_1.28fr]">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#49A010]">Three clear moves</p>
-            <h2 className="mt-4 max-w-md font-heading text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">
-              From URL to useful signal in minutes.
-            </h2>
-            <p className="mt-5 max-w-md text-sm leading-6 text-[#C6D9BD]">
-              No agent to install and no SDK to maintain. If Upvera can reach the endpoint, it can start building a health record.
-            </p>
-          </div>
-
-          <div className="divide-y divide-white/10 border-y border-white/10">
-            {steps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div key={step.number} className="grid gap-4 py-7 sm:grid-cols-[56px_1fr_1.35fr] sm:items-start sm:gap-6">
-                  <span className="font-mono text-xs font-semibold text-[#49A010]">{step.number}</span>
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#254D0E] text-[#9FE870]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="font-heading text-lg font-semibold">{step.title}</h3>
-                  </div>
-                  <p className="text-sm leading-6 text-[#C6D9BD] sm:pt-2">{step.description}</p>
-                </div>
-              );
-            })}
-          </div>
+    <section className="border-y border-[#E2E4E2] bg-white py-24 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto mb-14 max-w-xl text-center">
+          <p className="text-sm font-semibold text-[#163300]">Getting started</p>
+          <h2 className="mt-3 text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#163300] sm:text-5xl">
+            Three steps, no install required
+          </h2>
+          <p className="mt-5 text-sm leading-6 text-[#5D5F5D]">
+            Upvera runs from the cloud. If your service is reachable on the internet,
+            you can start watching it right away.
+          </p>
         </div>
+
+        <ol className="grid gap-5 md:grid-cols-3">
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <li
+                key={step.title}
+                className="rounded-[28px] bg-[#F2F4F2] p-7"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#9FE870] text-[#163300]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[#5D5F5D]">
+                    {index + 1} of 3
+                  </span>
+                </div>
+                <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em] text-[#163300]">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-[#5D5F5D]">
+                  {step.description}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
 }
+
+export default HowItWorks;
