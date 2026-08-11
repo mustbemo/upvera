@@ -1,0 +1,93 @@
+name: Legacy manual VPS deployment
+
+# Vercel is the supported production target. This workflow is intentionally kept
+# as a manual-only fallback for anyone who later chooses to operate a persistent
+# Node.js/PM2 host. It never runs on a push.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "deploy" to run the legacy VPS deployment'
+        required: true
+        default: "no"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upvera-legacy-vps-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    if: ${{ inputs.confirm == 'deploy' }}
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create build environment file
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat <<'EOF' > .env
+          ${{ secrets.ENV_FILE }}
+          EOF
+
+      - name: Build Upvera
+        run: npm run build
+
+      - name: Package deployment artifacts
+        run: tar -czf deploy.tar.gz .next public package.json package-lock.json prisma ecosystem.config.js .env
+
+      - name: Copy archive to VPS
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: deploy.tar.gz
+          target: /tmp
+
+      - name: Extract and deploy on VPS
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          command_timeout: 30m
+          script: |
+            set -eu
+
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+            cd /var/www/upvera
+            rm -rf .next
+            tar -xzf /tmp/deploy.tar.gz -C /var/www/upvera
+            rm -f /tmp/deploy.tar.gz
+            chmod 600 .env
+
+            npm ci --no-audit --no-fund
+            npx prisma generate
+
+            if [ -d prisma/migrations ] && find prisma/migrations -mindepth 1 -maxdepth 1 -type d | grep -q .; then
+              npx prisma migrate deploy
+            else
+              echo "No committed Prisma migrations found; skipping database mutation."
+            fi
+
+            npm prune --omit=dev --no-audit --no-fund
+            pm2 startOrReload ecosystem.config.js --update-env
