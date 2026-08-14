@@ -5,15 +5,12 @@ import { Suspense } from "react";
 import ReduxProvider from "@/redux/Provider";
 import AuthProvider from "@/providers/AuthProvider";
 import Loading from "@/components/Others/Loader/Loading";
-import {
-  ibmPlexMono,
-  openSans,
-  spaceGrotesk,
-} from "@/fonts/Fonts";
-
+import { ibmPlexMono, openSans, spaceGrotesk } from "@/fonts/Fonts";
+import { Analytics } from "@vercel/analytics/react";
 export const metadata: Metadata = {
   title: "Upvera | Uptime without the guesswork",
-  description: "Monitor websites and APIs, understand incidents, and share clear public status pages.",
+  description:
+    "Monitor websites and APIs, understand incidents, and share clear public status pages.",
 };
 
 export default function RootLayout({
@@ -33,6 +30,7 @@ export default function RootLayout({
               <Toaster richColors position="top-right" theme="light" />
             </ReduxProvider>
           </AuthProvider>
+          <Analytics />
         </Suspense>
       </body>
     </html>
