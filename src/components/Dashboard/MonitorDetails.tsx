@@ -94,8 +94,8 @@ export function MonitorDetails() {
     return (
       <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#2F7212]" />
-          <span className="text-xs text-[#56705D] font-mono">Loading Monitor Data...</span>
+          <Loader2 className="w-8 h-8 animate-spin text-[#157347]" />
+          <span className="text-xs text-[#666666] font-mono">Loading Monitor Data...</span>
         </div>
       </div>
     );
@@ -108,7 +108,7 @@ export function MonitorDetails() {
   const chartPings = [...monitor.pings].reverse().slice(-50); // Show last 50
   
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#163300] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] p-4 sm:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Top Header */}
@@ -116,19 +116,19 @@ export function MonitorDetails() {
           <div className="flex items-center gap-4">
             <Link 
               href="/dashboard"
-              className="p-2 rounded-xl bg-white hover:bg-[#EDF5EA] border border-[#D5E1D3] text-[#56705D] hover:text-[#163300] transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-white hover:bg-[#F5F5F7] border border-[#E5E5EA] text-[#666666] hover:text-[#222222] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-[#163300] flex items-center gap-3">
+              <h1 className="text-2xl font-bold text-[#222222] flex items-center gap-3">
                 {monitor.name}
                 <span
                   className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-[11px] font-bold border ${
                     !monitor.isActive
-                      ? "bg-slate-500/10 text-[#56705D] border-slate-500/30"
+                      ? "bg-slate-500/10 text-[#666666] border-slate-500/30"
                       : monitor.status === "UP"
-                      ? "bg-emerald-500/10 text-[#2F7212] border-emerald-500/30"
+                      ? "bg-emerald-500/10 text-[#157347] border-emerald-500/30"
                       : monitor.status === "DOWN"
                       ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
                       : "bg-amber-500/10 text-amber-400 border-amber-500/30"
@@ -150,7 +150,7 @@ export function MonitorDetails() {
                 href={monitor.url} 
                 target="_blank" 
                 rel="noreferrer"
-                className="text-sm text-[#56705D] hover:text-[#2F7212] flex items-center gap-1 mt-1 transition-colors"
+                className="text-sm text-[#666666] hover:text-[#157347] flex items-center gap-1 mt-1 transition-colors"
               >
                 <Globe className="w-3.5 h-3.5" />
                 {monitor.url}
@@ -158,15 +158,15 @@ export function MonitorDetails() {
             </div>
           </div>
           
-          <div className="flex items-center gap-6 text-sm text-[#56705D] bg-white p-3 rounded-xl border border-[#D5E1D3]">
+          <div className="flex items-center gap-6 text-sm text-[#666666] bg-white p-3 rounded-xl border border-[#E5E5EA]">
             <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-bold text-[#6B826F] tracking-wider">Check Interval</span>
-              <span className="font-mono text-[#163300]">{monitor.interval} minutes</span>
+              <span className="text-[10px] uppercase font-bold text-[#767676] tracking-wider">Check Interval</span>
+              <span className="font-mono text-[#222222]">{monitor.interval} minutes</span>
             </div>
-            <div className="w-px h-8 bg-[#E2ECE0]"></div>
+            <div className="w-px h-8 bg-[#f7e8eb]"></div>
             <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-bold text-[#6B826F] tracking-wider">Last Checked</span>
-              <span className="font-mono text-[#163300]">
+              <span className="text-[10px] uppercase font-bold text-[#767676] tracking-wider">Last Checked</span>
+              <span className="font-mono text-[#222222]">
                 {monitor.lastChecked ? new Date(monitor.lastChecked).toLocaleTimeString() : "Never"}
               </span>
             </div>
@@ -175,28 +175,28 @@ export function MonitorDetails() {
 
         {/* Metrics Overview */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="glass-panel p-5 rounded-2xl border border-[#D5E1D3]">
-            <div className="flex items-center justify-between text-[#56705D] mb-2">
+          <div className="glass-panel p-5 rounded-2xl border border-[#E5E5EA]">
+            <div className="flex items-center justify-between text-[#666666] mb-2">
               <span className="text-xs font-mono">OVERALL UPTIME</span>
-              <Activity className="w-4 h-4 text-[#2F7212]" />
+              <Activity className="w-4 h-4 text-[#157347]" />
             </div>
-            <div className={`text-3xl font-extrabold font-mono ${monitor.uptimePercent < 95 ? "text-rose-400" : "text-[#2F7212]"}`}>
+            <div className={`text-3xl font-extrabold font-mono ${monitor.uptimePercent < 95 ? "text-rose-400" : "text-[#157347]"}`}>
               {monitor.uptimePercent ? monitor.uptimePercent.toFixed(2) : 100}%
             </div>
           </div>
 
-          <div className="glass-panel p-5 rounded-2xl border border-[#D5E1D3]">
-            <div className="flex items-center justify-between text-[#56705D] mb-2">
+          <div className="glass-panel p-5 rounded-2xl border border-[#E5E5EA]">
+            <div className="flex items-center justify-between text-[#666666] mb-2">
               <span className="text-xs font-mono">AVG RESPONSE TIME</span>
-              <TrendingUp className="w-4 h-4 text-[#2F7212]" />
+              <TrendingUp className="w-4 h-4 text-[#157347]" />
             </div>
-            <div className="text-3xl font-extrabold font-mono text-[#163300]">
+            <div className="text-3xl font-extrabold font-mono text-[#222222]">
               {monitor.responseTime || 0}ms
             </div>
           </div>
 
-          <div className="glass-panel p-5 rounded-2xl border border-[#D5E1D3]">
-            <div className="flex items-center justify-between text-[#56705D] mb-2">
+          <div className="glass-panel p-5 rounded-2xl border border-[#E5E5EA]">
+            <div className="flex items-center justify-between text-[#666666] mb-2">
               <span className="text-xs font-mono">TOTAL INCIDENTS</span>
               <AlertTriangle className="w-4 h-4 text-amber-400" />
             </div>
@@ -207,15 +207,15 @@ export function MonitorDetails() {
         </div>
 
         {/* Response Time Chart (Bar Chart visualization) */}
-        <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-[#D5E1D3]">
-          <h2 className="text-lg font-bold text-[#163300] mb-6 flex items-center gap-2">
-            <Activity className="w-5 h-5 text-[#2F7212]" />
+        <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-[#E5E5EA]">
+          <h2 className="text-lg font-bold text-[#222222] mb-6 flex items-center gap-2">
+            <Activity className="w-5 h-5 text-[#157347]" />
             Response Time History (Last 50 checks)
           </h2>
           
-          <div className="h-48 w-full flex items-end gap-1 overflow-hidden relative border-b border-[#D5E1D3] pb-2">
+          <div className="h-48 w-full flex items-end gap-1 overflow-hidden relative border-b border-[#E5E5EA] pb-2">
             {chartPings.length === 0 ? (
-              <div className="absolute inset-0 flex items-center justify-center text-[#6B826F] font-mono text-xs">
+              <div className="absolute inset-0 flex items-center justify-center text-[#767676] font-mono text-xs">
                 No ping data available yet.
               </div>
             ) : (
@@ -229,13 +229,13 @@ export function MonitorDetails() {
                     key={ping.id} 
                     title={`${ping.responseTime}ms at ${new Date(ping.createdAt).toLocaleTimeString()}`}
                     className={`flex-1 min-w-[4px] rounded-t-sm transition-all hover:opacity-80 cursor-crosshair group relative ${
-                      isDown ? 'bg-rose-500' : 'bg-[#2F7212]'
+                      isDown ? 'bg-rose-500' : 'bg-[#0071E3]'
                     }`}
                     style={{ height: `${isDown ? 10 : heightPercent}%` }}
                   >
-                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 bg-white border border-[#D5E1D3] text-xs text-[#163300] px-2 py-1 rounded pointer-events-none whitespace-nowrap z-10 transition-opacity">
+                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 bg-white border border-[#E5E5EA] text-xs text-[#222222] px-2 py-1 rounded pointer-events-none whitespace-nowrap z-10 transition-opacity">
                       {isDown ? 'OFFLINE' : `${ping.responseTime}ms`}
-                      <div className="text-[9px] text-[#56705D] mt-0.5">{new Date(ping.createdAt).toLocaleTimeString()}</div>
+                      <div className="text-[9px] text-[#666666] mt-0.5">{new Date(ping.createdAt).toLocaleTimeString()}</div>
                     </div>
                   </div>
                 )
@@ -245,24 +245,24 @@ export function MonitorDetails() {
         </div>
 
         {/* Incident History Section */}
-        <div className="glass-panel rounded-2xl border border-[#D5E1D3] overflow-hidden">
-          <div className="p-4 sm:p-6 border-b border-[#D5E1D3]">
-            <h2 className="text-lg font-bold text-[#163300] flex items-center gap-2">
-              <ServerCrash className="w-5 h-5 text-[#56705D]" />
+        <div className="glass-panel rounded-2xl border border-[#E5E5EA] overflow-hidden">
+          <div className="p-4 sm:p-6 border-b border-[#E5E5EA]">
+            <h2 className="text-lg font-bold text-[#222222] flex items-center gap-2">
+              <ServerCrash className="w-5 h-5 text-[#666666]" />
               Incident History
             </h2>
-            <p className="text-xs text-[#56705D] mt-1">
+            <p className="text-xs text-[#666666] mt-1">
               Recent downtime events and their duration.
             </p>
           </div>
           
           {monitor.incidents.length === 0 ? (
             <div className="p-12 text-center space-y-3">
-              <div className="w-12 h-12 rounded-full bg-white border border-[#D5E1D3] text-[#2F7212] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-full bg-white border border-[#E5E5EA] text-[#157347] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h3 className="text-sm font-semibold text-[#35573F]">Clean History</h3>
-              <p className="text-xs text-[#6B826F]">
+              <h3 className="text-sm font-semibold text-[#484848]">Clean History</h3>
+              <p className="text-xs text-[#767676]">
                 No incidents recorded for this monitor.
               </p>
             </div>
@@ -272,24 +272,24 @@ export function MonitorDetails() {
                 const isOngoing = incident.status === "ONGOING";
                 
                 return (
-                  <div key={incident.id} className="p-4 sm:p-6 hover:bg-[#EDF5EA] transition-colors">
+                  <div key={incident.id} className="p-4 sm:p-6 hover:bg-[#F5F5F7] transition-colors">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-4">
                         <div className={`mt-0.5 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                          isOngoing ? "bg-rose-500/10 text-rose-500" : "bg-emerald-500/10 text-[#2F7212]"
+                          isOngoing ? "bg-rose-500/10 text-rose-500" : "bg-emerald-500/10 text-[#157347]"
                         }`}>
                           {isOngoing ? <XCircle className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
                         </div>
                         <div>
-                          <h4 className="text-sm font-bold text-[#163300]">
+                          <h4 className="text-sm font-bold text-[#222222]">
                             {isOngoing ? "Downtime Ongoing" : "Downtime Resolved"}
                           </h4>
-                          <p className="text-xs text-[#56705D] mt-1">
+                          <p className="text-xs text-[#666666] mt-1">
                             {incident.description || "Connection timeout or invalid status code."}
                           </p>
-                          <div className="flex items-center gap-4 mt-3 text-[11px] font-mono text-[#6B826F]">
+                          <div className="flex items-center gap-4 mt-3 text-[11px] font-mono text-[#767676]">
                             <span className="flex items-center gap-1.5">
-                              <Clock className="w-3 h-3 text-[#728776]" />
+                              <Clock className="w-3 h-3 text-[#858585]" />
                               Started: {new Date(incident.startedAt).toLocaleString()}
                             </span>
                             {!isOngoing && incident.resolvedAt && (
@@ -305,7 +305,7 @@ export function MonitorDetails() {
                       <span className={`px-2.5 py-1 rounded border text-[10px] font-bold tracking-wider ${
                         isOngoing 
                           ? "bg-rose-500/10 border-rose-500/30 text-rose-400 animate-pulse"
-                          : "bg-emerald-500/10 border-emerald-500/30 text-[#2F7212]"
+                          : "bg-emerald-500/10 border-emerald-500/30 text-[#157347]"
                       }`}>
                         {isOngoing ? "ACTIVE" : "RESOLVED"}
                       </span>

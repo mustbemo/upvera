@@ -1,72 +1,117 @@
 "use client";
 
-import {
-  Link01Icon as LinkIcon,
-  Notification02Icon as Bell,
-  ChartLineData01Icon as Chart,
-} from "hugeicons-react";
+import { motion } from "motion/react";
+
+const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
 
 const steps = [
   {
-    title: "Paste a URL",
+    step: "01",
+    title: "Paste a URL.",
     description:
-      "Add any public endpoint — a homepage, API route, or /health check. Choose how frequently Upvera should hit it.",
-    icon: LinkIcon,
+      "Add any public website, API route, or health check endpoint. Pick an interval that fits how critical it is.",
+    visual: (
+      <div className="mt-8 rounded-2xl border border-white/[0.08] bg-black/50 p-3.5">
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.06] px-3.5 py-2.5">
+          <span className="truncate font-mono text-[12px] text-[#F5F5F7]">
+            https://api.acme.co/health
+          </span>
+          <span className="shrink-0 rounded-full bg-[#0071E3] px-2.5 py-0.5 text-[10px] font-medium text-white">
+            1 min
+          </span>
+        </div>
+      </div>
+    ),
   },
   {
-    title: "Pick your alert channel",
+    step: "02",
+    title: "Connect Telegram.",
     description:
-      "Hook up Telegram in a few clicks. When a check fails, the message lands where your team already talks.",
-    icon: Bell,
+      "Link your channel in seconds. When a check fails or recovers, the alert lands right where your team talks.",
+    visual: (
+      <div className="mt-8 rounded-2xl border border-white/[0.08] bg-black/50 p-3.5">
+        <div className="flex items-center justify-between text-[10px] text-[#86868B]">
+          <span className="font-medium text-[#F5F5F7]">Upvera Bot</span>
+          <span>now</span>
+        </div>
+        <p className="mt-1.5 text-[12px] leading-[1.45] text-[#D1D1D6]">
+          <span className="font-medium text-[#FF453A]">Down</span> · Checkout
+          API returned 503.
+        </p>
+      </div>
+    ),
   },
   {
-    title: "Follow the incident trail",
+    step: "03",
+    title: "Follow the timeline.",
     description:
-      "Each outage and recovery is timestamped with response details, so you can tell a blip from a real regression.",
-    icon: Chart,
+      "Every outage and recovery is timestamped with exact latency and status codes, so you never guess what happened.",
+    visual: (
+      <div className="mt-8 space-y-2 rounded-2xl border border-white/[0.08] bg-black/50 p-3.5">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="flex items-center gap-2 text-[#F5F5F7]">
+            <span className="h-2 w-2 rounded-full bg-[#30D158]" />
+            Recovered
+          </span>
+          <span className="font-mono text-[#86868B]">09:41:28</span>
+        </div>
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="flex items-center gap-2 text-[#A1A1A6]">
+            <span className="h-2 w-2 rounded-full bg-[#FF453A]" />
+            Timeout detected
+          </span>
+          <span className="font-mono text-[#86868B]">09:41:00</span>
+        </div>
+      </div>
+    ),
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section className="border-y border-[#E2E4E2] bg-white py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto mb-14 max-w-xl text-center">
-          <p className="text-sm font-semibold text-[#163300]">Getting started</p>
-          <h2 className="mt-3 text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#163300] sm:text-5xl">
-            Three steps, no install required
+    <section className="bg-black py-24 text-[#F5F5F7] sm:py-32">
+      <div className="mx-auto max-w-[1024px] px-5 sm:px-6">
+        <div className="mx-auto max-w-[680px] text-center">
+          <p className="text-[14px] font-semibold tracking-[-0.01em] text-[#86868B]">
+            How it works
+          </p>
+          <h2 className="mt-2.5 text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-[52px]">
+            Three steps. Zero install.
           </h2>
-          <p className="mt-5 text-sm leading-6 text-[#5D5F5D]">
-            Upvera runs from the cloud. If your service is reachable on the internet,
-            you can start watching it right away.
+          <p className="mt-5 text-[17px] leading-[1.5] tracking-[-0.01em] text-[#86868B] sm:text-[19px]">
+            Upvera runs completely from the cloud. If your service is reachable
+            on the internet, you can start watching it in under two minutes.
           </p>
         </div>
 
-        <ol className="grid gap-5 md:grid-cols-3">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-            return (
-              <li
-                key={step.title}
-                className="rounded-[28px] bg-[#F2F4F2] p-7"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#9FE870] text-[#163300]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-[#5D5F5D]">
-                    {index + 1} of 3
-                  </span>
-                </div>
-                <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em] text-[#163300]">
-                  {step.title}
+        <ol className="mt-16 grid gap-5 md:grid-cols-3">
+          {steps.map((item, idx) => (
+            <motion.li
+              key={item.step}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.65,
+                delay: idx * 0.08,
+                ease: APPLE_EASE,
+              }}
+              className="flex flex-col justify-between rounded-[28px] border border-white/[0.08] bg-[#161617] p-7 sm:p-8"
+            >
+              <div>
+                <span className="font-mono text-[12px] font-medium text-[#86868B]">
+                  {item.step}
+                </span>
+                <h3 className="mt-4 text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-white">
+                  {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-[#5D5F5D]">
-                  {step.description}
+                <p className="mt-3 text-[15px] leading-[1.55] text-[#A1A1A6]">
+                  {item.description}
                 </p>
-              </li>
-            );
-          })}
+              </div>
+              {item.visual}
+            </motion.li>
+          ))}
         </ol>
       </div>
     </section>

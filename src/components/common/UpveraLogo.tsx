@@ -28,11 +28,11 @@ export function UpveraLogo({
         viewBox="0 0 64 64"
         className={`${iconSizes[size]} shrink-0`}
       >
-        <rect width="64" height="64" rx="14" fill="#9FE870" />
+        <rect width="64" height="64" rx="14" fill="#0071E3" />
         <path
           d="M18 46 45 19M29 19h16v16"
           fill="none"
-          stroke="#163300"
+          stroke="#ffffff"
           strokeWidth="7"
           strokeLinecap="round"
           strokeLinejoin="round"

@@ -5,16 +5,15 @@ import Link from "next/link";
 import { useSession, signOut } from "@/lib/auth/client";
 import { UpveraLogo } from "@/components/common/UpveraLogo";
 import {
-  DashboardSquare01Icon as Dashboard,
-  Login01Icon as LogIn,
   Logout01Icon as LogOut,
   Menu01Icon as Menu,
   Cancel01Icon as Close,
 } from "hugeicons-react";
 
 const links = [
+  { label: "Overview", href: "/#product" },
   { label: "Features", href: "/features/uptime-monitoring" },
-  { label: "Status pages", href: "/features/status-pages" },
+  { label: "Status Pages", href: "/features/status-pages" },
   { label: "Docs", href: "/docs" },
 ];
 
@@ -23,65 +22,64 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E2E4E2] bg-white/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
+    <header className="apple-surface apple-nav-glass sticky top-0 z-50 w-full border-b border-black/[0.06]">
+      <div className="mx-auto flex h-[52px] max-w-[1024px] items-center justify-between px-5 sm:px-6">
         <Link
           href="/"
           aria-label="Upvera home"
-          className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+          className="inline-flex items-center rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
         >
-          <UpveraLogo />
+          <UpveraLogo size="sm" />
         </Link>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-8 md:flex"
         >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-semibold text-[#5D5F5D] transition hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-4"
+              className="text-[12px] font-normal tracking-[-0.01em] text-[#1D1D1F]/80 transition-colors duration-200 hover:text-[#1D1D1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-4"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           {status === "loading" ? (
-            <div className="h-10 w-28 animate-pulse rounded-full bg-[#F2F4F2]" />
+            <div className="h-7 w-24 animate-pulse rounded-full bg-black/[0.05]" />
           ) : session ? (
             <>
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-full bg-[#9FE870] px-4 py-2.5 text-xs font-semibold text-[#163300] transition hover:bg-[#8EE260] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                className="inline-flex h-7 items-center rounded-full bg-[#0071E3] px-3.5 text-[12px] font-medium text-white transition-colors duration-200 hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
               >
-                <Dashboard className="h-4 w-4" aria-hidden="true" />
                 Dashboard
               </Link>
               <button
                 onClick={() => signOut({ callbackUrl: "/" })}
-                className="rounded-full p-2.5 text-[#5D5F5D] transition hover:bg-[#F2F4F2] hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300]"
+                className="rounded-full p-1.5 text-[#6E6E73] transition-colors hover:bg-black/[0.05] hover:text-[#1D1D1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
                 title="Sign out"
+                aria-label="Sign out"
               >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </>
           ) : (
             <>
               <Link
                 href="/login"
-                className="px-3 py-2 text-xs font-semibold text-[#5D5F5D] transition hover:text-[#163300]"
+                className="text-[12px] font-normal text-[#1D1D1F]/80 transition-colors hover:text-[#1D1D1F]"
               >
                 Sign in
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 rounded-full bg-[#9FE870] px-4 py-2.5 text-xs font-semibold text-[#163300] transition hover:bg-[#8EE260] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                className="inline-flex h-7 items-center rounded-full bg-[#0071E3] px-3.5 text-[12px] font-medium text-white transition-colors duration-200 hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
               >
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                Sign up free
+                Get Started
               </Link>
             </>
           )}
@@ -89,64 +87,64 @@ export function Navbar() {
 
         <button
           onClick={() => setMobileMenuOpen((open) => !open)}
-          className="rounded-full bg-[#F2F4F2] p-2 text-[#163300] md:hidden"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#1D1D1F] transition-colors hover:bg-black/[0.05] md:hidden"
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? (
-            <Close className="h-5 w-5" aria-hidden="true" />
+            <Close className="h-4 w-4" aria-hidden="true" />
           ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
+            <Menu className="h-4 w-4" aria-hidden="true" />
           )}
         </button>
       </div>
 
       {mobileMenuOpen ? (
-        <div className="border-t border-[#E2E4E2] bg-white px-5 py-5 md:hidden">
+        <div className="border-t border-black/[0.06] bg-white/95 px-6 py-6 backdrop-blur-2xl md:hidden">
           <nav className="space-y-1" aria-label="Mobile navigation">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#5D5F5D] hover:bg-[#F2F4F2]"
+                className="block rounded-xl px-3 py-3 text-[17px] font-medium tracking-[-0.015em] text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7]"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-4 border-t border-[#E2E4E2] pt-4">
+          <div className="mt-5 border-t border-black/[0.06] pt-5">
             {session ? (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-full bg-[#9FE870] px-4 py-3 text-center text-sm font-semibold text-[#163300]"
+                  className="rounded-full bg-[#0071E3] px-4 py-2.5 text-center text-[14px] font-medium text-white"
                 >
                   Dashboard
                 </Link>
                 <button
                   onClick={() => signOut({ callbackUrl: "/" })}
-                  className="rounded-full bg-[#F2F4F2] px-4 py-3 text-sm font-semibold text-[#163300]"
+                  className="rounded-full bg-[#F5F5F7] px-4 py-2.5 text-[14px] font-medium text-[#1D1D1F]"
                 >
                   Sign out
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-full bg-[#F2F4F2] px-4 py-3 text-center text-sm font-semibold text-[#163300]"
+                  className="rounded-full bg-[#F5F5F7] px-4 py-2.5 text-center text-[14px] font-medium text-[#1D1D1F]"
                 >
                   Sign in
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-full bg-[#9FE870] px-4 py-3 text-center text-sm font-semibold text-[#163300]"
+                  className="rounded-full bg-[#0071E3] px-4 py-2.5 text-center text-[14px] font-medium text-white"
                 >
-                  Sign up free
+                  Get Started
                 </Link>
               </div>
             )}

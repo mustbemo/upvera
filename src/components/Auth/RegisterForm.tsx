@@ -79,11 +79,11 @@ export function RegisterForm() {
   };
 
   return (
-    <main className="min-h-screen bg-white px-5 py-8 text-[#163300]">
+    <main className="min-h-screen bg-white px-5 py-8 text-[#222222]">
       <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold tracking-[-0.04em]">
         <svg aria-hidden="true" viewBox="0 0 64 64" className="h-10 w-10 shrink-0">
-          <rect width="64" height="64" rx="14" fill="#9FE870" />
-          <path d="M18 46 45 19M29 19h16v16" fill="none" stroke="#163300" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          <rect width="64" height="64" rx="14" fill="#0071E3" />
+          <path d="M18 46 45 19M29 19h16v16" fill="none" stroke="#ffffff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         Upvera
       </Link>
@@ -92,30 +92,30 @@ export function RegisterForm() {
         <h1 className="text-[40px] font-semibold leading-[1.08] tracking-[-0.045em] text-[#0E0F0C]">{step === "verify" ? "Check your email" : "Create your account"}</h1>
         <p className="mt-3 text-base leading-6 text-[#5D5F5D]">{step === "verify" ? `Enter the code sent to ${email}.` : "Start monitoring your websites and APIs in a few minutes."}</p>
 
-        {message && <p className="mt-6 rounded-xl bg-[#EFF8E9] px-4 py-3 text-sm text-[#163300]">{message}</p>}
+        {message && <p className="mt-6 rounded-xl bg-[#F5F5F7] px-4 py-3 text-sm text-[#222222]">{message}</p>}
 
         {step === "account" ? (
           <form onSubmit={handleSignup} className="mt-9 space-y-5">
-            <div><label htmlFor="name" className="mb-2 block text-sm font-semibold text-[#0E0F0C]">Full name</label><input id="name" type="text" autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} className="h-14 w-full rounded-[10px] border border-[#8B8D8B] px-4 text-base text-[#0E0F0C] outline-none focus:border-[#163300] focus:ring-1 focus:ring-[#163300]" /></div>
-            <div><label htmlFor="email" className="mb-2 block text-sm font-semibold text-[#0E0F0C]">Email address</label><input id="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="h-14 w-full rounded-[10px] border border-[#8B8D8B] px-4 text-base text-[#0E0F0C] outline-none focus:border-[#163300] focus:ring-1 focus:ring-[#163300]" /></div>
-            <div><label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#0E0F0C]">Password</label><input id="password" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} className="h-14 w-full rounded-[10px] border border-[#8B8D8B] px-4 text-base text-[#0E0F0C] outline-none focus:border-[#163300] focus:ring-1 focus:ring-[#163300]" /><p className="mt-2 text-xs text-[#727472]">Use at least 8 characters.</p></div>
+            <div><label htmlFor="name" className="mb-2 block text-sm font-semibold text-[#0E0F0C]">Full name</label><input id="name" type="text" autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} className="h-14 w-full rounded-[10px] border border-[#8B8D8B] px-4 text-base text-[#0E0F0C] outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222]" /></div>
+            <div><label htmlFor="email" className="mb-2 block text-sm font-semibold text-[#0E0F0C]">Email address</label><input id="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="h-14 w-full rounded-[10px] border border-[#8B8D8B] px-4 text-base text-[#0E0F0C] outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222]" /></div>
+            <div><label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#0E0F0C]">Password</label><input id="password" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} className="h-14 w-full rounded-[10px] border border-[#8B8D8B] px-4 text-base text-[#0E0F0C] outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222]" /><p className="mt-2 text-xs text-[#727472]">Use at least 8 characters.</p></div>
             {error && <p role="alert" className="rounded-xl bg-[#FFF1F0] px-4 py-3 text-sm text-[#9C1C18]">{error}</p>}
-            <button type="submit" disabled={isLoading} className="flex h-12 w-full items-center justify-center rounded-full bg-[#9FE870] text-base font-semibold text-[#163300] transition hover:bg-[#8EE260] disabled:opacity-60">{isLoading ? <Loader className="h-5 w-5 animate-spin" /> : "Create account"}</button>
+            <button type="submit" disabled={isLoading} className="flex h-12 w-full items-center justify-center rounded-full bg-[#0071E3] text-base font-semibold text-white transition hover:bg-[#0077ED] disabled:opacity-60">{isLoading ? <Loader className="h-5 w-5 animate-spin" /> : "Create account"}</button>
           </form>
         ) : (
           <form onSubmit={handleVerify} className="mt-9 space-y-5">
-            <div><label htmlFor="otp" className="mb-2 block text-sm font-semibold text-[#0E0F0C]">Verification code</label><input id="otp" inputMode="numeric" autoComplete="one-time-code" required maxLength={6} value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, ""))} className="h-14 w-full rounded-[10px] border border-[#8B8D8B] px-4 text-center text-xl tracking-[0.35em] text-[#0E0F0C] outline-none focus:border-[#163300] focus:ring-1 focus:ring-[#163300]" /></div>
+            <div><label htmlFor="otp" className="mb-2 block text-sm font-semibold text-[#0E0F0C]">Verification code</label><input id="otp" inputMode="numeric" autoComplete="one-time-code" required maxLength={6} value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, ""))} className="h-14 w-full rounded-[10px] border border-[#8B8D8B] px-4 text-center text-xl tracking-[0.35em] text-[#0E0F0C] outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222]" /></div>
             {error && <p role="alert" className="rounded-xl bg-[#FFF1F0] px-4 py-3 text-sm text-[#9C1C18]">{error}</p>}
-            <button type="submit" disabled={isLoading || otp.length !== 6} className="flex h-12 w-full items-center justify-center rounded-full bg-[#9FE870] text-base font-semibold text-[#163300] transition hover:bg-[#8EE260] disabled:opacity-60">{isLoading ? <Loader className="h-5 w-5 animate-spin" /> : "Verify email"}</button>
-            <button type="button" onClick={() => { setStep("account"); setOtp(""); setError(""); }} className="w-full text-sm font-semibold text-[#163300] underline underline-offset-4">Use a different email</button>
+            <button type="submit" disabled={isLoading || otp.length !== 6} className="flex h-12 w-full items-center justify-center rounded-full bg-[#0071E3] text-base font-semibold text-white transition hover:bg-[#0077ED] disabled:opacity-60">{isLoading ? <Loader className="h-5 w-5 animate-spin" /> : "Verify email"}</button>
+            <button type="button" onClick={() => { setStep("account"); setOtp(""); setError(""); }} className="w-full text-sm font-semibold text-[#222222] underline underline-offset-4">Use a different email</button>
           </form>
         )}
 
         {step === "account" && (
-          <><div className="my-7 flex items-center gap-4 text-xs text-[#727472] before:h-px before:flex-1 before:bg-[#D8DAD8] after:h-px after:flex-1 after:bg-[#D8DAD8]">or</div><button type="button" onClick={handleGithubSignup} disabled={isGithubLoading} className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#163300] bg-white text-base font-semibold text-[#163300] transition hover:bg-[#F2F4F2] disabled:opacity-60">{isGithubLoading ? <Loader className="h-5 w-5 animate-spin" /> : <Github className="h-5 w-5" />}Continue with GitHub</button></>
+          <><div className="my-7 flex items-center gap-4 text-xs text-[#727472] before:h-px before:flex-1 before:bg-[#D8DAD8] after:h-px after:flex-1 after:bg-[#D8DAD8]">or</div><button type="button" onClick={handleGithubSignup} disabled={isGithubLoading} className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#222222] bg-white text-base font-semibold text-[#222222] transition hover:bg-[#f7f7f7] disabled:opacity-60">{isGithubLoading ? <Loader className="h-5 w-5 animate-spin" /> : <Github className="h-5 w-5" />}Continue with GitHub</button></>
         )}
 
-        {step === "account" && <p className="mt-8 text-center text-sm text-[#5D5F5D]">Already have an account? <Link href="/login" className="font-semibold text-[#163300] underline underline-offset-4">Sign in</Link></p>}
+        {step === "account" && <p className="mt-8 text-center text-sm text-[#5D5F5D]">Already have an account? <Link href="/login" className="font-semibold text-[#222222] underline underline-offset-4">Sign in</Link></p>}
       </section>
     </main>
   );

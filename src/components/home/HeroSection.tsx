@@ -1,125 +1,231 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "motion/react";
 import { useSession } from "@/lib/auth/client";
 import { ArrowRight01Icon as ArrowRight } from "hugeicons-react";
 
-const highlights = [
-  "Setup in under two minutes",
-  "Telegram alerts included",
-  "Shareable status pages",
+const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
+
+const liveServices = [
+  { name: "Checkout API", region: "us-east", status: "200 OK", latency: "92 ms" },
+  { name: "Marketing Site", region: "global", status: "200 OK", latency: "118 ms" },
+  { name: "Webhook Handler", region: "eu-west", status: "200 OK", latency: "74 ms" },
 ];
 
-const monitors = [
-  { name: "Checkout API", detail: "200 OK · 92 ms" },
-  { name: "Marketing site", detail: "200 OK · 118 ms" },
-  { name: "Webhook handler", detail: "Recovered · 28s ago" },
+const uptimeBars = [
+  100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 99,
+  100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100,
 ];
 
-function HeroLiveGraphic() {
+function HeroProductStage() {
   return (
-    <div className="relative mx-auto w-full max-w-[540px] lg:mx-0 lg:ml-auto">
+    <motion.div
+      initial={{ opacity: 0, y: 28, scale: 0.985 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.85, delay: 0.22, ease: APPLE_EASE }}
+      className="relative mx-auto mt-14 w-full max-w-[960px] sm:mt-16"
+    >
+      {/* Subtle studio ambient glow */}
       <div
         aria-hidden="true"
-        className="absolute -bottom-5 -left-5 h-full w-full rounded-[2rem] bg-[#9FE870]"
+        className="pointer-events-none absolute -inset-x-6 -top-10 bottom-0 -z-10 rounded-[48px] bg-gradient-to-b from-[#0071E3]/[0.07] via-[#0071E3]/[0.02] to-transparent blur-3xl"
       />
 
-      <div className="relative overflow-hidden rounded-[2rem] bg-[#163300] p-6 text-white shadow-[0_28px_70px_rgba(22,51,0,0.24)] sm:p-7">
-        <div className="flex items-center justify-between border-b border-white/10 pb-5">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9FE870]">
-              Live workspace
-            </p>
-            <p className="mt-1 text-lg font-semibold tracking-[-0.02em]">
-              Production
-            </p>
+      {/* Precision light Apple display frame */}
+      <div className="overflow-hidden rounded-[28px] border border-black/[0.08] bg-white text-[#1D1D1F] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.1),0_8px_24px_-8px_rgba(0,0,0,0.05)] sm:rounded-[34px]">
+        {/* Subtle top chrome bar */}
+        <div className="flex items-center justify-between border-b border-black/[0.06] bg-[#FBFBFD] px-5 py-3.5 sm:px-7">
+          <div className="flex items-center gap-2">
+            <span
+              className="h-3 w-3 rounded-full bg-[#FF5F56] ring-1 ring-inset ring-black/10"
+              aria-hidden="true"
+            />
+            <span
+              className="h-3 w-3 rounded-full bg-[#FFBD2E] ring-1 ring-inset ring-black/10"
+              aria-hidden="true"
+            />
+            <span
+              className="h-3 w-3 rounded-full bg-[#27C93F] ring-1 ring-inset ring-black/10"
+              aria-hidden="true"
+            />
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#9FE870]/15 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#9FE870]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#9FE870] opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#9FE870]" />
+          <span className="text-[12px] font-medium tracking-[-0.01em] text-[#6E6E73]">
+            Upvera — Production
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#34C759]/12 px-2.5 py-1 text-[11px] font-medium text-[#248A3D]">
+            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34C759] opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#34C759]" />
             </span>
-            3 of 3 online
+            Operational
           </span>
         </div>
 
-        <div className="relative my-6 overflow-hidden rounded-2xl border border-[#9FE870]/10 bg-[#9FE870]/[0.07] px-4 py-5">
-          <div className="mb-3 flex items-end justify-between">
+        {/* Main telemetry stage */}
+        <div className="grid gap-6 bg-white p-6 sm:p-8 lg:grid-cols-[1.25fr_0.95fr] lg:gap-8 lg:p-10">
+          {/* Left: Response Curve */}
+          <div className="flex flex-col justify-between rounded-[22px] border border-black/[0.05] bg-[#F5F5F7] p-6">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[12px] font-medium text-[#6E6E73]">
+                  Global response time
+                </p>
+                <div className="mt-1.5 flex items-baseline gap-2">
+                  <span className="text-[40px] font-semibold leading-none tracking-[-0.04em] text-[#1D1D1F] sm:text-[48px]">
+                    94
+                  </span>
+                  <span className="text-[17px] font-medium text-[#6E6E73]">
+                    ms
+                  </span>
+                </div>
+              </div>
+              <div className="text-right">
+                <span className="inline-flex items-center rounded-full bg-[#0071E3]/10 px-2.5 py-1 text-[11px] font-medium text-[#0071E3]">
+                  99.98% uptime
+                </span>
+                <p className="mt-1.5 text-[11px] text-[#6E6E73]">
+                  Last 30 days
+                </p>
+              </div>
+            </div>
+
+            <div className="my-6">
+              <svg
+                viewBox="0 0 480 110"
+                role="img"
+                aria-label="Response time curve over the last hour"
+                className="h-28 w-full"
+                preserveAspectRatio="none"
+              >
+                <defs>
+                  <linearGradient
+                    id="apple-hero-fill"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#0071E3" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#0071E3" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <line
+                  x1="0"
+                  y1="28"
+                  x2="480"
+                  y2="28"
+                  stroke="rgba(0,0,0,0.05)"
+                  strokeWidth="1"
+                />
+                <line
+                  x1="0"
+                  y1="62"
+                  x2="480"
+                  y2="62"
+                  stroke="rgba(0,0,0,0.05)"
+                  strokeWidth="1"
+                />
+                <line
+                  x1="0"
+                  y1="96"
+                  x2="480"
+                  y2="96"
+                  stroke="rgba(0,0,0,0.05)"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M0 68 C40 66, 65 52, 105 58 C145 64, 175 34, 215 44 C255 54, 285 48, 325 36 C365 24, 415 46, 480 40 L480 110 L0 110 Z"
+                  fill="url(#apple-hero-fill)"
+                />
+                <path
+                  d="M0 68 C40 66, 65 52, 105 58 C145 64, 175 34, 215 44 C255 54, 285 48, 325 36 C365 24, 415 46, 480 40"
+                  fill="none"
+                  stroke="#0071E3"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+
+            {/* 30-day uptime bar strip */}
             <div>
-              <p className="text-xs text-white/55">Response time</p>
-              <p className="mt-1 font-mono text-3xl font-semibold tracking-[-0.03em]">
-                94 ms
+              <div className="mb-2 flex items-center justify-between text-[11px] text-[#6E6E73]">
+                <span>30 days ago</span>
+                <span>Today</span>
+              </div>
+              <div
+                className="grid grid-cols-30 gap-[3px]"
+                aria-label="30-day uptime history"
+              >
+                {uptimeBars.map((val, idx) => (
+                  <span
+                    key={idx}
+                    className={`h-5 rounded-[3px] transition-opacity hover:opacity-80 ${
+                      val === 100 ? "bg-[#34C759]" : "bg-[#FFCC00]"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Live Endpoint List + Telegram Alert */}
+          <div className="flex flex-col justify-between gap-4">
+            <div className="rounded-[22px] border border-black/[0.05] bg-[#F5F5F7] p-5">
+              <div className="mb-3.5 flex items-center justify-between">
+                <p className="text-[12px] font-medium text-[#6E6E73]">
+                  Monitored endpoints
+                </p>
+                <span className="text-[11px] font-medium text-[#6E6E73]">
+                  3 of 3 up
+                </span>
+              </div>
+              <ul className="space-y-2.5">
+                {liveServices.map((service) => (
+                  <li
+                    key={service.name}
+                    className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-shadow hover:shadow-[0_2px_8px_rgba(0,0,0,0.05)]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="h-2 w-2 rounded-full bg-[#34C759]"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-[13px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">
+                          {service.name}
+                        </p>
+                        <p className="text-[11px] text-[#6E6E73]">
+                          {service.region} · {service.status}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-mono text-[12px] font-medium text-[#424245]">
+                      {service.latency}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Apple-style notification card */}
+            <div className="rounded-[22px] border border-[#0071E3]/[0.12] bg-[#F0F7FF] px-5 py-4">
+              <div className="flex items-center justify-between text-[11px] text-[#6E6E73]">
+                <span className="font-semibold text-[#0071E3]">
+                  Telegram Alert
+                </span>
+                <span>Just now</span>
+              </div>
+              <p className="mt-1.5 text-[13px] leading-[1.45] text-[#1D1D1F]">
+                <span className="font-semibold text-[#248A3D]">Recovered</span>{" "}
+                — Webhook Handler is back online after 28s.
               </p>
             </div>
-            <p className="font-mono text-[10px] font-medium text-[#9FE870]">
-              −12% this hour
-            </p>
           </div>
-          <svg
-            viewBox="0 0 480 100"
-            role="img"
-            aria-label="Response time trend over the last hour"
-            className="h-24 w-full"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="hero-chart-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#9FE870" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#9FE870" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0 56 L42 56 L58 49 L72 65 L92 18 L112 78 L128 56 L176 56 L194 50 L210 61 L232 56 L276 56 L296 46 L314 66 L336 24 L354 75 L372 56 L420 56 L438 51 L452 59 L480 56 L480 100 L0 100 Z"
-              fill="url(#hero-chart-fill)"
-            />
-            <path
-              d="M0 56 L42 56 L58 49 L72 65 L92 18 L112 78 L128 56 L176 56 L194 50 L210 61 L232 56 L276 56 L296 46 L314 66 L336 24 L354 75 L372 56 L420 56 L438 51 L452 59 L480 56"
-              fill="none"
-              stroke="#9FE870"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="signal-line"
-            />
-            <path
-              d="M0 56 H480"
-              fill="none"
-              stroke="rgba(255,255,255,0.08)"
-              strokeWidth="1"
-            />
-          </svg>
         </div>
-
-        <ul className="space-y-2">
-          {monitors.map((monitor) => (
-            <li
-              key={monitor.name}
-              className="flex items-center justify-between rounded-xl border border-white/8 bg-white/[0.04] px-4 py-3"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className="h-2.5 w-2.5 rounded-full bg-[#9FE870]"
-                  aria-hidden="true"
-                />
-                <span className="text-sm font-semibold">{monitor.name}</span>
-              </div>
-              <span className="font-mono text-[10px] text-white/50">
-                {monitor.detail}
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
-
-      <div className="absolute -right-2 top-10 rounded-2xl border border-[#E2E4E2] bg-white px-4 py-3 shadow-[0_16px_40px_rgba(22,51,0,0.12)] sm:-right-6">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#5D5F5D]">
-          Uptime
-        </p>
-        <p className="mt-0.5 text-xl font-semibold tracking-[-0.03em] text-[#163300]">
-          99.98%
-        </p>
-      </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -127,55 +233,66 @@ export function HeroSection() {
   const { data: session } = useSession();
 
   return (
-    <section className="relative overflow-hidden border-b border-[#E2E4E2] bg-white">
-      <div
-        aria-hidden="true"
-        className="signal-grid pointer-events-none absolute inset-0 opacity-[0.35]"
-      />
+    <section className="relative overflow-hidden bg-white pb-24 pt-16 sm:pb-32 sm:pt-24 lg:pt-28">
+      <div className="mx-auto max-w-[1024px] px-5 sm:px-6">
+        <div className="mx-auto max-w-[780px] text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: APPLE_EASE }}
+            className="text-[14px] font-semibold tracking-[-0.01em] text-[#0071E3] sm:text-[15px]"
+          >
+            Upvera
+          </motion.p>
 
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
-        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:gap-12 xl:gap-16">
-          <div className="max-w-xl">
-            <p className="text-sm font-semibold text-[#163300]">
-              Uptime monitoring
-            </p>
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.06, ease: APPLE_EASE }}
+            className="mt-3 text-[44px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#1D1D1F] sm:text-[64px] lg:text-[76px]"
+          >
+            Uptime, refined.
+            <span className="block text-[#86868B]">
+              Always in the know.
+            </span>
+          </motion.h1>
 
-            <h1 className="mt-4 text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#163300] sm:text-[3.25rem] lg:text-[3.5rem]">
-              Know when your services go down.
-            </h1>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: APPLE_EASE }}
+            className="mx-auto mt-6 max-w-[600px] text-[18px] font-normal leading-[1.47] tracking-[-0.015em] text-[#6E6E73] sm:text-[21px]"
+          >
+            Monitor websites and APIs, receive instant Telegram alerts, and
+            share calm, transparent status pages — all from one quiet workspace.
+          </motion.p>
 
-            <p className="mt-5 text-[17px] leading-7 text-[#5D5F5D]">
-              Upvera watches your websites and APIs, logs every incident, and
-              pings your team on Telegram — so you can fix issues before customers
-              notice.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                href={session ? "/dashboard" : "/register"}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#9FE870] px-6 text-[15px] font-semibold text-[#163300] transition hover:bg-[#8EE260] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
-              >
-                {session ? "Go to dashboard" : "Create free account"}
-                <ArrowRight
-                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-              <Link
-                href="#product"
-                className="inline-flex h-12 items-center justify-center rounded-full px-2 text-[15px] font-semibold text-[#163300] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
-              >
-                See the product
-              </Link>
-            </div>
-
-            <p className="mt-8 text-sm leading-6 text-[#5D5F5D]">
-              {highlights.join(" · ")}
-            </p>
-          </div>
-
-          <HeroLiveGraphic />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.18, ease: APPLE_EASE }}
+            className="mt-9 flex flex-wrap items-center justify-center gap-4 sm:gap-5"
+          >
+            <Link
+              href={session ? "/dashboard" : "/register"}
+              className="inline-flex h-[48px] items-center justify-center rounded-full bg-[#0071E3] px-7 text-[15px] font-medium tracking-[-0.01em] text-white transition-all duration-200 hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
+            >
+              {session ? "Open Dashboard" : "Get started free"}
+            </Link>
+            <Link
+              href="#product"
+              className="group inline-flex h-[48px] items-center justify-center gap-1 rounded-full px-3 text-[15px] font-medium tracking-[-0.01em] text-[#0071E3] transition-colors hover:text-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
+            >
+              <span>See how it works</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </motion.div>
         </div>
+
+        <HeroProductStage />
       </div>
     </section>
   );

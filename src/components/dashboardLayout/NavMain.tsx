@@ -49,8 +49,8 @@ export function NavMain({
                   onClick={item.onClick}
                   className={`flex h-12 w-full cursor-pointer items-center gap-4 rounded-full px-4 text-left transition-colors ${
                     active
-                      ? "bg-[#163300]/[0.08] font-semibold text-[#163300] hover:bg-[#163300]/[0.11]"
-                      : "text-[#5D5F5D] hover:bg-[#F2F4F2] hover:text-[#163300]"
+                      ? "bg-[#222222]/[0.08] font-semibold text-[#222222] hover:bg-[#222222]/[0.11]"
+                      : "text-[#5D5F5D] hover:bg-[#f7f7f7] hover:text-[#222222]"
                   }`}
                 >
                   <div className="flex items-center gap-3">

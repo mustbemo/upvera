@@ -12,15 +12,15 @@ export default function StatusContent() {
   ];
 
   return (
-    <div className="min-h-screen pt-24 pb-12 bg-[#F4F7F2] text-[#35573F]">
+    <div className="min-h-screen pt-24 pb-12 bg-[#f9f7f7] text-[#484848]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         
         {/* Header */}
         <div className="mb-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-[#163300] mb-4 font-heading tracking-tight">
+          <h1 className="text-4xl md:text-5xl font-bold text-[#222222] mb-4 font-heading tracking-tight">
             Upvera System Status
           </h1>
-          <p className="text-lg text-[#56705D]">
+          <p className="text-lg text-[#666666]">
             Real-time information about Upvera network and API services.
           </p>
         </div>
@@ -32,25 +32,25 @@ export default function StatusContent() {
               <span className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-[#2F7212]">All Systems Operational</h2>
-              <p className="text-sm text-[#56705D]">Last updated: Just now</p>
+              <h2 className="text-xl font-bold text-[#157347]">All Systems Operational</h2>
+              <p className="text-sm text-[#666666]">Last updated: Just now</p>
             </div>
           </div>
         </div>
 
         {/* Components Status */}
-        <div className="glass-panel rounded-3xl border border-[#D5E1D3] overflow-hidden">
-          <div className="p-6 border-b border-[#D5E1D3] bg-white">
-            <h3 className="text-lg font-bold text-[#163300]">System Components</h3>
+        <div className="glass-panel rounded-3xl border border-[#E5E5EA] overflow-hidden">
+          <div className="p-6 border-b border-[#E5E5EA] bg-white">
+            <h3 className="text-lg font-bold text-[#222222]">System Components</h3>
           </div>
           <div className="divide-y divide-slate-800/50">
             {components.map((comp, idx) => (
-              <div key={idx} className="p-6 flex items-center justify-between hover:bg-[#EDF5EA] transition-colors">
+              <div key={idx} className="p-6 flex items-center justify-between hover:bg-[#F5F5F7] transition-colors">
                 <div className="flex items-center gap-4">
-                  <comp.icon className="w-5 h-5 text-[#6B826F]" />
-                  <span className="font-medium text-[#294F36]">{comp.name}</span>
+                  <comp.icon className="w-5 h-5 text-[#767676]" />
+                  <span className="font-medium text-[#3f3f3f]">{comp.name}</span>
                 </div>
-                <div className="text-[#2F7212] text-sm font-semibold tracking-wide">
+                <div className="text-[#157347] text-sm font-semibold tracking-wide">
                   {comp.status}
                 </div>
               </div>
@@ -59,7 +59,7 @@ export default function StatusContent() {
         </div>
 
         {/* Footer info */}
-        <p className="text-center text-sm text-[#6B826F] mt-12">
+        <p className="text-center text-sm text-[#767676] mt-12">
           Historical uptime for the last 90 days is <strong>99.99%</strong>.
         </p>
 

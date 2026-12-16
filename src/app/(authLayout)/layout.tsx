@@ -13,5 +13,5 @@ export default async function AuthLayout({
     redirect("/dashboard");
   }
 
-  return <div className="min-h-screen bg-white text-[#163300]">{children}</div>;
+  return <div className="min-h-screen bg-white text-[#222222]">{children}</div>;
 }

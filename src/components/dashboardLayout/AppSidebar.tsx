@@ -107,7 +107,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar
       collapsible="offcanvas"
-      className="border-none [--sidebar-primary:#163300] [--sidebar-primary-foreground:#FFFFFF]"
+      className="border-none [--sidebar-primary:#222222] [--sidebar-primary-foreground:#FFFFFF]"
       {...props}
     >
       <SidebarContent className="bg-white px-6 pt-0">

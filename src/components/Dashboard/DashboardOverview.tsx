@@ -70,7 +70,7 @@ export function DashboardOverview({
             <h1 className="text-[32px] font-semibold leading-tight tracking-[-0.04em]">Overview</h1>
             <p className="mt-2 text-[15px] text-[#5D5F5D]">Monitor the services your customers depend on.</p>
           </div>
-          <button onClick={onAdd} className="inline-flex h-12 w-fit items-center justify-center gap-2 rounded-full bg-[#9FE870] px-5 text-[15px] font-semibold text-[#163300] transition hover:bg-[#8EE260] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2">
+          <button onClick={onAdd} className="inline-flex h-12 w-fit items-center justify-center gap-2 rounded-full bg-[#0071E3] px-5 text-[15px] font-semibold text-white transition hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#222222] focus-visible:ring-offset-2">
             <Plus className="h-5 w-5" /> Add monitor
           </button>
         </header>
@@ -78,7 +78,7 @@ export function DashboardOverview({
         {monitors.length === 0 ? (
           <section className="mt-12">
             <h2 className="text-[22px] font-semibold tracking-[-0.025em]">Getting started</h2>
-            <button onClick={onAdd} className="group mt-6 flex h-[260px] w-full max-w-[300px] flex-col justify-between rounded-[24px] bg-[#9FE870] p-6 text-left text-[#163300] transition hover:-translate-y-0.5 hover:bg-[#8EE260] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-3">
+            <button onClick={onAdd} className="group mt-6 flex h-[260px] w-full max-w-[300px] flex-col justify-between rounded-[24px] bg-[#0071E3] p-6 text-left text-white transition hover:-translate-y-0.5 hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#222222] focus-visible:ring-offset-3">
               <span className="max-w-[190px] text-[24px] font-semibold leading-[1.12] tracking-[-0.035em]">Add your first monitor</span>
               <span className="flex items-end justify-between">
                 <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/55"><Globe className="h-10 w-10" /></span>
@@ -93,17 +93,17 @@ export function DashboardOverview({
           </section>
         ) : (
           <section className="mt-12 grid gap-6 md:grid-cols-2">
-            <article className="min-h-[220px] rounded-[28px] bg-[#F2F4F2] p-7">
+            <article className="min-h-[220px] rounded-[28px] bg-[#f7f7f7] p-7">
               <div className="flex items-start justify-between">
-                <div><p className="text-[15px] text-[#5D5F5D]">Service health</p><p className="mt-3 text-[48px] font-semibold leading-none tracking-[-0.055em] text-[#163300]">{health}%</p></div>
-                <span className={`mt-1 h-3 w-3 rounded-full ${down ? "bg-[#D92D20]" : "bg-[#163300]"}`} />
+                <div><p className="text-[15px] text-[#5D5F5D]">Service health</p><p className="mt-3 text-[48px] font-semibold leading-none tracking-[-0.055em] text-[#222222]">{health}%</p></div>
+                <span className={`mt-1 h-3 w-3 rounded-full ${down ? "bg-[#D92D20]" : "bg-[#222222]"}`} />
               </div>
               <p className="mt-16 text-[15px] font-medium">{down ? `${down} service${down === 1 ? "" : "s"} need attention` : "All monitored services are operational"}</p>
             </article>
-            <article className="min-h-[220px] rounded-[28px] bg-[#F2F4F2] p-7">
+            <article className="min-h-[220px] rounded-[28px] bg-[#f7f7f7] p-7">
               <p className="text-[15px] text-[#5D5F5D]">Monitoring now</p>
-              <div className="mt-3 flex items-baseline gap-3"><p className="text-[48px] font-semibold leading-none tracking-[-0.055em] text-[#163300]">{active.length}</p><span className="text-[15px] text-[#5D5F5D]">active</span></div>
-              <div className="mt-16 flex gap-5 text-[15px]"><span><strong className="font-semibold text-[#163300]">{up}</strong> online</span><span><strong className="font-semibold text-[#163300]">{averageLatency}ms</strong> avg response</span></div>
+              <div className="mt-3 flex items-baseline gap-3"><p className="text-[48px] font-semibold leading-none tracking-[-0.055em] text-[#222222]">{active.length}</p><span className="text-[15px] text-[#5D5F5D]">active</span></div>
+              <div className="mt-16 flex gap-5 text-[15px]"><span><strong className="font-semibold text-[#222222]">{up}</strong> online</span><span><strong className="font-semibold text-[#222222]">{averageLatency}ms</strong> avg response</span></div>
             </article>
           </section>
         )}
@@ -111,12 +111,12 @@ export function DashboardOverview({
         <section className="mt-14">
           <div className="flex items-center justify-between">
             <div><h2 className="text-[22px] font-semibold tracking-[-0.025em]">Your monitors</h2><p className="mt-1 text-[14px] text-[#5D5F5D]">Websites and APIs checked by Upvera.</p></div>
-            <button onClick={onRefresh} disabled={loading} aria-label="Refresh monitors" className="flex h-10 w-10 items-center justify-center rounded-full text-[#163300] transition hover:bg-[#F2F4F2] disabled:opacity-50"><Refresh className={`h-5 w-5 ${loading ? "animate-spin" : ""}`} /></button>
+            <button onClick={onRefresh} disabled={loading} aria-label="Refresh monitors" className="flex h-10 w-10 items-center justify-center rounded-full text-[#222222] transition hover:bg-[#f7f7f7] disabled:opacity-50"><Refresh className={`h-5 w-5 ${loading ? "animate-spin" : ""}`} /></button>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-[28px] bg-[#F2F4F2]">
+          <div className="mt-6 overflow-hidden rounded-[28px] bg-[#f7f7f7]">
             {loading && monitors.length === 0 ? (
-              <div className="flex min-h-[180px] items-center justify-center"><Loader className="h-6 w-6 animate-spin text-[#163300]" /></div>
+              <div className="flex min-h-[180px] items-center justify-center"><Loader className="h-6 w-6 animate-spin text-[#222222]" /></div>
             ) : monitors.length === 0 ? (
               <div className="flex min-h-[180px] flex-col items-center justify-center px-6 text-center"><p className="text-base font-semibold">No monitors yet</p><p className="mt-2 max-w-sm text-sm leading-6 text-[#5D5F5D]">Add a website, API, or health endpoint to begin tracking uptime.</p></div>
             ) : (
@@ -127,8 +127,8 @@ export function DashboardOverview({
                   return (
                     <div key={monitor.id} className="group flex flex-col gap-4 px-5 py-5 transition hover:bg-[#E9ECE9] sm:flex-row sm:items-center sm:justify-between sm:px-7">
                       <div className="flex min-w-0 items-center gap-4">
-                        <span className={`h-3 w-3 shrink-0 rounded-full ${isUp ? "bg-[#163300]" : isDown ? "bg-[#D92D20]" : "bg-[#8B8D8B]"}`} />
-                        <div className="min-w-0"><Link href={`/dashboard/monitor/${monitor.id}`} className="truncate text-base font-semibold text-[#0E0F0C] hover:underline">{monitor.name}</Link><a href={monitor.url} target="_blank" rel="noreferrer" className="mt-1 flex max-w-md items-center gap-1 truncate text-sm text-[#5D5F5D] hover:text-[#163300]">{monitor.url}<ExternalLink className="h-3.5 w-3.5 shrink-0" /></a></div>
+                        <span className={`h-3 w-3 shrink-0 rounded-full ${isUp ? "bg-[#222222]" : isDown ? "bg-[#D92D20]" : "bg-[#8B8D8B]"}`} />
+                        <div className="min-w-0"><Link href={`/dashboard/monitor/${monitor.id}`} className="truncate text-base font-semibold text-[#0E0F0C] hover:underline">{monitor.name}</Link><a href={monitor.url} target="_blank" rel="noreferrer" className="mt-1 flex max-w-md items-center gap-1 truncate text-sm text-[#5D5F5D] hover:text-[#222222]">{monitor.url}<ExternalLink className="h-3.5 w-3.5 shrink-0" /></a></div>
                       </div>
                       <div className="flex items-center justify-between gap-3 pl-7 sm:justify-end sm:pl-0">
                         <span className="hidden items-center gap-1.5 text-sm text-[#5D5F5D] lg:flex"><Clock className="h-4 w-4" />{monitor.lastChecked ? new Date(monitor.lastChecked).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Not checked"}</span>

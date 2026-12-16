@@ -57,8 +57,8 @@ export function PublicStatus() {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#2F7212]" />
-          <span className="text-xs text-[#56705D] font-mono">Loading status...</span>
+          <Loader2 className="w-8 h-8 animate-spin text-[#157347]" />
+          <span className="text-xs text-[#666666] font-mono">Loading status...</span>
         </div>
       </div>
     );
@@ -68,9 +68,9 @@ export function PublicStatus() {
     return (
       <div className="min-h-[80vh] flex items-center justify-center text-center px-4">
         <div className="space-y-4">
-          <Globe className="w-12 h-12 text-[#728776] mx-auto" />
-          <h1 className="text-2xl font-bold text-[#163300]">Status Page Not Found</h1>
-          <p className="text-[#56705D] text-sm">This status page does not exist or has been removed.</p>
+          <Globe className="w-12 h-12 text-[#858585] mx-auto" />
+          <h1 className="text-2xl font-bold text-[#222222]">Status Page Not Found</h1>
+          <p className="text-[#666666] text-sm">This status page does not exist or has been removed.</p>
         </div>
       </div>
     );
@@ -82,17 +82,17 @@ export function PublicStatus() {
   const ownerName = user.name ?? "Upvera User";
 
   return (
-    <div className="text-[#163300]">
+    <div className="text-[#222222]">
       {/* Top nav bar (only if we want an extra header, but since this is in commonLayout, the main Navbar is already there. So let's just make it a clean header inside the content) */}
-      <div className="border-b border-[#D5E1D3] bg-white/85 backdrop-blur-sm">
+      <div className="border-b border-[#E5E5EA] bg-white/85 backdrop-blur-sm">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#BFD8B2] bg-[#EAF6E3]">
-              <Activity className="w-4 h-4 text-[#2F7212]" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#CFE4FF] bg-[#F0F7FF]">
+              <Activity className="w-4 h-4 text-[#157347]" />
             </div>
-            <span className="font-bold text-[#163300] text-sm">Upvera</span>
+            <span className="font-bold text-[#222222] text-sm">Upvera</span>
           </div>
-          <span className="text-xs text-[#6B826F] font-mono">{ownerName}&apos;s Status Page</span>
+          <span className="text-xs text-[#767676] font-mono">{ownerName}&apos;s Status Page</span>
         </div>
       </div>
 
@@ -108,14 +108,14 @@ export function PublicStatus() {
         >
           <div
             className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 ${
-              anyDown ? "bg-rose-500/20 text-rose-400" : "bg-emerald-500/20 text-[#2F7212]"
+              anyDown ? "bg-rose-500/20 text-rose-400" : "bg-emerald-500/20 text-[#157347]"
             }`}
           >
             {anyDown ? <XCircle className="w-8 h-8" /> : <CheckCircle2 className="w-8 h-8" />}
           </div>
           <h1
             className={`text-2xl font-extrabold font-mono mb-1 ${
-              anyDown ? "text-rose-400" : "text-[#2F7212]"
+              anyDown ? "text-rose-400" : "text-[#157347]"
             }`}
           >
             {anyDown
@@ -124,12 +124,12 @@ export function PublicStatus() {
               ? "ALL SYSTEMS OPERATIONAL"
               : "MONITORING..."}
           </h1>
-          <p className="text-sm text-[#56705D]">
+          <p className="text-sm text-[#666666]">
             {monitors.length} service{monitors.length !== 1 ? "s" : ""} monitored ·{" "}
             {monitors.filter((m) => m.status === "UP").length} online ·{" "}
             {monitors.filter((m) => m.status === "DOWN").length} down
           </p>
-          <p className="text-[11px] text-[#728776] mt-3 font-mono">
+          <p className="text-[11px] text-[#858585] mt-3 font-mono">
             Last updated: {new Date().toLocaleString()}
           </p>
         </div>
@@ -137,7 +137,7 @@ export function PublicStatus() {
         {/* Active Incidents */}
         {recentIncidents.length > 0 && (
           <div className="space-y-3">
-            <h2 className="text-sm font-bold text-[#35573F] uppercase tracking-wider flex items-center gap-2">
+            <h2 className="text-sm font-bold text-[#484848] uppercase tracking-wider flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-rose-400" />
               Active Incidents
             </h2>
@@ -149,8 +149,8 @@ export function PublicStatus() {
                 <div className="w-2 h-2 rounded-full bg-rose-500 animate-ping mt-1.5 flex-shrink-0" />
                 <div>
                   <p className="text-sm font-semibold text-rose-300">{incident.monitor.name} is down</p>
-                  <p className="text-xs text-[#56705D] mt-0.5">{incident.description || "Service is unreachable."}</p>
-                  <p className="text-[11px] text-[#6B826F] mt-1 font-mono flex items-center gap-1">
+                  <p className="text-xs text-[#666666] mt-0.5">{incident.description || "Service is unreachable."}</p>
+                  <p className="text-[11px] text-[#767676] mt-1 font-mono flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     Since {new Date(incident.startedAt).toLocaleString()}
                   </p>
@@ -162,39 +162,39 @@ export function PublicStatus() {
 
         {/* Services */}
         <div className="space-y-3">
-          <h2 className="text-sm font-bold text-[#35573F] uppercase tracking-wider flex items-center gap-2">
-            <Globe className="w-4 h-4 text-[#6B826F]" />
+          <h2 className="text-sm font-bold text-[#484848] uppercase tracking-wider flex items-center gap-2">
+            <Globe className="w-4 h-4 text-[#767676]" />
             Services
           </h2>
           {monitors.length === 0 ? (
-            <div className="rounded-2xl border border-[#D5E1D3] p-8 text-center text-[#6B826F] text-sm">
+            <div className="rounded-2xl border border-[#E5E5EA] p-8 text-center text-[#767676] text-sm">
               No services are currently being monitored.
             </div>
           ) : (
-            <div className="divide-y divide-[#D5E1D3] overflow-hidden rounded-2xl border border-[#D5E1D3] bg-white">
+            <div className="divide-y divide-[#E5E5EA] overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white">
               {monitors.map((monitor) => {
                 const isUp = monitor.status === "UP";
                 const isDown = monitor.status === "DOWN";
                 return (
                   <div
                     key={monitor.id}
-                    className="p-4 sm:p-5 flex items-center justify-between gap-4 bg-white/30 hover:bg-[#EDF5EA] transition-colors"
+                    className="p-4 sm:p-5 flex items-center justify-between gap-4 bg-white/30 hover:bg-[#F5F5F7] transition-colors"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-sm text-[#163300] truncate">
+                        <span className="font-semibold text-sm text-[#222222] truncate">
                           {monitor.name}
                         </span>
                         <a
                           href={monitor.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#728776] hover:text-[#56705D]"
+                          className="text-[#858585] hover:text-[#666666]"
                         >
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
-                      <div className="flex items-center gap-3 mt-1 text-[11px] font-mono text-[#6B826F]">
+                      <div className="flex items-center gap-3 mt-1 text-[11px] font-mono text-[#767676]">
                         <span className="flex items-center gap-1">
                           <Activity className="w-3 h-3" />
                           {monitor.uptimePercent?.toFixed(2) ?? "100.00"}%
@@ -213,10 +213,10 @@ export function PublicStatus() {
                     <span
                       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border flex-shrink-0 ${
                         isUp
-                          ? "bg-emerald-500/10 text-[#2F7212] border-emerald-500/30"
+                          ? "bg-emerald-500/10 text-[#157347] border-emerald-500/30"
                           : isDown
                           ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
-                          : "bg-slate-500/10 text-[#56705D] border-slate-500/30"
+                          : "bg-slate-500/10 text-[#666666] border-slate-500/30"
                       }`}
                     >
                       <span
@@ -238,9 +238,9 @@ export function PublicStatus() {
         </div>
 
         {/* Footer */}
-        <div className="text-center text-[11px] text-[#728776] font-mono pb-4">
+        <div className="text-center text-[11px] text-[#858585] font-mono pb-4">
           Powered by{" "}
-          <span className="text-[#49A010] font-bold">Upvera</span> — Clear uptime monitoring
+          <span className="text-[#0071E3] font-bold">Upvera</span> — Clear uptime monitoring
         </div>
       </main>
     </div>

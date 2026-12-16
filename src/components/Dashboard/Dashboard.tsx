@@ -258,7 +258,7 @@ export function Dashboard() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-7 w-7 animate-spin text-[#163300]" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#222222]" />
           <span className="text-sm text-[#5D5F5D]">Loading dashboard…</span>
         </div>
       </div>
@@ -284,24 +284,24 @@ export function Dashboard() {
       {/* Add Monitor Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="glass-panel w-full max-w-md p-6 rounded-2xl border border-[#D5E1D3] shadow-2xl relative">
+          <div className="glass-panel w-full max-w-md p-6 rounded-2xl border border-[#E5E5EA] shadow-2xl relative">
             <button
               onClick={() => setIsAddModalOpen(false)}
-              className="absolute top-4 right-4 text-[#56705D] hover:text-[#163300] p-1 rounded-lg hover:bg-[#EDF5EA]"
+              className="absolute top-4 right-4 text-[#666666] hover:text-[#222222] p-1 rounded-lg hover:bg-[#F5F5F7]"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-[#163300] mb-1">
+            <h3 className="text-lg font-bold text-[#222222] mb-1">
               Add New Monitor
             </h3>
-            <p className="text-xs text-[#56705D] mb-6">
+            <p className="text-xs text-[#666666] mb-6">
               Configure a target URL for automated 24/7 uptime monitoring.
             </p>
 
             <form onSubmit={handleCreateMonitor} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#35573F] mb-1.5">
+                <label className="block text-xs font-medium text-[#484848] mb-1.5">
                   Monitor Name
                 </label>
                 <input
@@ -310,12 +310,12 @@ export function Dashboard() {
                   onChange={(e) => setNewMonitorName(e.target.value)}
                   placeholder="e.g. Primary API Gateway"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D5E1D3] text-[#163300] text-sm focus:border-[#163300] outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5EA] text-[#222222] text-sm focus:border-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#35573F] mb-1.5">
+                <label className="block text-xs font-medium text-[#484848] mb-1.5">
                   Target URL
                 </label>
                 <input
@@ -324,12 +324,12 @@ export function Dashboard() {
                   onChange={(e) => setNewMonitorUrl(e.target.value)}
                   placeholder="https://api.example.com/health"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D5E1D3] text-[#163300] text-sm focus:border-[#163300] outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5EA] text-[#222222] text-sm focus:border-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#35573F] mb-1.5">
+                <label className="block text-xs font-medium text-[#484848] mb-1.5">
                   Check Interval
                 </label>
                 <select
@@ -337,7 +337,7 @@ export function Dashboard() {
                   onChange={(e) =>
                     setNewMonitorInterval(Number(e.target.value))
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D5E1D3] text-[#163300] text-sm focus:border-[#163300] outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5EA] text-[#222222] text-sm focus:border-[#222222] outline-none"
                 >
                   <option value={1} disabled>Every 1 minute (unavailable)</option>
                   <option value={5}>Every 5 minutes</option>
@@ -351,14 +351,14 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white border border-[#D5E1D3] text-[#35573F] hover:bg-[#EDF5EA] text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white border border-[#E5E5EA] text-[#484848] hover:bg-[#F5F5F7] text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-[#9FE870] hover:bg-[#8EE260] text-[#163300] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
@@ -378,25 +378,25 @@ export function Dashboard() {
       {/* Edit Monitor Modal */}
       {isEditModalOpen && editingMonitor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="glass-panel w-full max-w-md p-6 rounded-2xl border border-[#D5E1D3] shadow-2xl relative">
+          <div className="glass-panel w-full max-w-md p-6 rounded-2xl border border-[#E5E5EA] shadow-2xl relative">
             <button
               onClick={() => {
                 setIsEditModalOpen(false);
                 setEditingMonitor(null);
               }}
-              className="absolute top-4 right-4 text-[#56705D] hover:text-[#163300] p-1 rounded-lg hover:bg-[#EDF5EA]"
+              className="absolute top-4 right-4 text-[#666666] hover:text-[#222222] p-1 rounded-lg hover:bg-[#F5F5F7]"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-[#163300] mb-1">Edit Monitor</h3>
-            <p className="text-xs text-[#56705D] mb-6">
+            <h3 className="text-lg font-bold text-[#222222] mb-1">Edit Monitor</h3>
+            <p className="text-xs text-[#666666] mb-6">
               Update configuration for {editingMonitor.name}.
             </p>
 
             <form onSubmit={handleEditMonitor} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#35573F] mb-1.5">
+                <label className="block text-xs font-medium text-[#484848] mb-1.5">
                   Monitor Name
                 </label>
                 <input
@@ -405,12 +405,12 @@ export function Dashboard() {
                   onChange={(e) => setEditMonitorName(e.target.value)}
                   placeholder="e.g. Primary API Gateway"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D5E1D3] text-[#163300] text-sm focus:border-[#163300] outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5EA] text-[#222222] text-sm focus:border-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#35573F] mb-1.5">
+                <label className="block text-xs font-medium text-[#484848] mb-1.5">
                   Target URL
                 </label>
                 <input
@@ -419,12 +419,12 @@ export function Dashboard() {
                   onChange={(e) => setEditMonitorUrl(e.target.value)}
                   placeholder="https://api.example.com/health"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D5E1D3] text-[#163300] text-sm focus:border-[#163300] outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5EA] text-[#222222] text-sm focus:border-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#35573F] mb-1.5">
+                <label className="block text-xs font-medium text-[#484848] mb-1.5">
                   Check Interval
                 </label>
                 <select
@@ -432,7 +432,7 @@ export function Dashboard() {
                   onChange={(e) =>
                     setEditMonitorInterval(Number(e.target.value))
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D5E1D3] text-[#163300] text-sm focus:border-[#163300] outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E5EA] text-[#222222] text-sm focus:border-[#222222] outline-none"
                 >
                   <option value={1} disabled>Every 1 minute (unavailable)</option>
                   <option value={5}>Every 5 minutes</option>
@@ -449,14 +449,14 @@ export function Dashboard() {
                     setIsEditModalOpen(false);
                     setEditingMonitor(null);
                   }}
-                  className="px-4 py-2 rounded-xl bg-white border border-[#D5E1D3] text-[#35573F] hover:bg-[#EDF5EA] text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-white border border-[#E5E5EA] text-[#484848] hover:bg-[#F5F5F7] text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="px-5 py-2 rounded-xl bg-[#9FE870] hover:bg-[#8EE260] text-[#163300] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
                 >
                   {isUpdating ? (
                     <>

@@ -187,9 +187,9 @@ export default function ProfileComponent() {
   if (status === "loading" || loading) {
     return (
       <div className="wise-dashboard-container w-full animate-pulse pb-20">
-        <div className="h-10 w-40 rounded-full bg-[#F2F4F2]" />
-        <div className="mt-12 h-44 rounded-[28px] bg-[#F2F4F2]" />
-        <div className="mt-8 grid gap-6 lg:grid-cols-2"><div className="h-80 rounded-[28px] bg-[#F2F4F2]" /><div className="h-80 rounded-[28px] bg-[#F2F4F2]" /></div>
+        <div className="h-10 w-40 rounded-full bg-[#f7f7f7]" />
+        <div className="mt-12 h-44 rounded-[28px] bg-[#f7f7f7]" />
+        <div className="mt-8 grid gap-6 lg:grid-cols-2"><div className="h-80 rounded-[28px] bg-[#f7f7f7]" /><div className="h-80 rounded-[28px] bg-[#f7f7f7]" /></div>
       </div>
     );
   }
@@ -201,7 +201,7 @@ export default function ProfileComponent() {
           <AlertCircle className="h-9 w-9" />
           <h1 className="mt-6 text-[28px] font-semibold tracking-[-0.04em]">Profile could not be loaded</h1>
           <p className="mt-2 text-sm">{error || "Profile data is unavailable."}</p>
-          <button onClick={() => fetchProfile()} className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-[#163300] px-5 text-sm font-semibold text-white"><Refresh className="h-4 w-4" /> Try again</button>
+          <button onClick={() => fetchProfile()} className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-[#222222] px-5 text-sm font-semibold text-white"><Refresh className="h-4 w-4" /> Try again</button>
         </div>
       </div>
     );
@@ -220,41 +220,41 @@ export default function ProfileComponent() {
           <div className="flex flex-wrap gap-3">
             {isEditing ? (
               <>
-                <button onClick={cancelEditing} disabled={isUpdating} className="h-12 rounded-full bg-[#F2F4F2] px-5 text-[15px] font-semibold text-[#163300]">Cancel</button>
-                <button onClick={handleUpdate} disabled={isUpdating} className="inline-flex h-12 items-center gap-2 rounded-full bg-[#9FE870] px-5 text-[15px] font-semibold text-[#163300] transition hover:bg-[#8EE260] disabled:opacity-50">{isUpdating ? <Loader className="h-5 w-5 animate-spin" /> : <Save className="h-5 w-5" />} Save changes</button>
+                <button onClick={cancelEditing} disabled={isUpdating} className="h-12 rounded-full bg-[#f7f7f7] px-5 text-[15px] font-semibold text-[#222222]">Cancel</button>
+                <button onClick={handleUpdate} disabled={isUpdating} className="inline-flex h-12 items-center gap-2 rounded-full bg-[#0071E3] px-5 text-[15px] font-semibold text-white transition hover:bg-[#0077ED] disabled:opacity-50">{isUpdating ? <Loader className="h-5 w-5 animate-spin" /> : <Save className="h-5 w-5" />} Save changes</button>
               </>
             ) : (
               <>
-                <button onClick={() => fetchProfile(true)} disabled={refreshing} aria-label="Refresh profile" className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F2F4F2] text-[#163300] disabled:opacity-50"><Refresh className={`h-5 w-5 ${refreshing ? "animate-spin" : ""}`} /></button>
-                <button onClick={() => setIsEditing(true)} className="inline-flex h-12 items-center gap-2 rounded-full bg-[#9FE870] px-5 text-[15px] font-semibold text-[#163300] transition hover:bg-[#8EE260]"><Edit className="h-5 w-5" /> Edit profile</button>
+                <button onClick={() => fetchProfile(true)} disabled={refreshing} aria-label="Refresh profile" className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f7f7f7] text-[#222222] disabled:opacity-50"><Refresh className={`h-5 w-5 ${refreshing ? "animate-spin" : ""}`} /></button>
+                <button onClick={() => setIsEditing(true)} className="inline-flex h-12 items-center gap-2 rounded-full bg-[#0071E3] px-5 text-[15px] font-semibold text-white transition hover:bg-[#0077ED]"><Edit className="h-5 w-5" /> Edit profile</button>
               </>
             )}
           </div>
         </header>
 
         <section className="mt-12 flex flex-col gap-7 border-b border-[#D8DAD8] pb-10 sm:flex-row sm:items-center">
-          <div className="group relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-[#9FE870] text-[#163300]">
+          <div className="group relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-[#0071E3] text-white">
             {visibleImage ? (
               // Profile URLs are user-controlled. A native image keeps the fetch in
               // the browser instead of proxying an arbitrary host through Vercel.
               // eslint-disable-next-line @next/next/no-img-element
               <img src={visibleImage} alt={profile.name || "Profile"} className="h-full w-full object-cover" />
             ) : <span className="flex h-full w-full items-center justify-center text-[28px] font-semibold">{getInitials(profile.name, profile.email)}</span>}
-            {isEditing && <label className="absolute inset-0 flex cursor-pointer items-center justify-center bg-[#163300]/75 text-white opacity-0 transition group-hover:opacity-100"><Camera className="h-6 w-6" /><span className="sr-only">Upload profile image</span><input type="file" accept="image/*" className="hidden" onChange={handleImageChange} /></label>}
+            {isEditing && <label className="absolute inset-0 flex cursor-pointer items-center justify-center bg-[#222222]/75 text-white opacity-0 transition group-hover:opacity-100"><Camera className="h-6 w-6" /><span className="sr-only">Upload profile image</span><input type="file" accept="image/*" className="hidden" onChange={handleImageChange} /></label>}
           </div>
           <div className="min-w-0">
             <h2 className="truncate text-[30px] font-semibold tracking-[-0.04em]">{profile.name || "Upvera user"}</h2>
             <p className="mt-1 truncate text-[15px] text-[#5D5F5D]">{profile.email || "No email attached"}</p>
-            <button onClick={copyId} className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-[#F2F4F2] px-3.5 py-2 text-xs font-medium text-[#163300]"><span className="truncate">ID {profile.id}</span>{copiedId ? <Check className="h-4 w-4 shrink-0" /> : <Copy className="h-4 w-4 shrink-0" />}</button>
+            <button onClick={copyId} className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-[#f7f7f7] px-3.5 py-2 text-xs font-medium text-[#222222]"><span className="truncate">ID {profile.id}</span>{copiedId ? <Check className="h-4 w-4 shrink-0" /> : <Copy className="h-4 w-4 shrink-0" />}</button>
           </div>
         </section>
 
         <section className="mt-12 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-[28px] bg-[#F2F4F2] p-6 sm:p-7">
+          <div className="rounded-[28px] bg-[#f7f7f7] p-6 sm:p-7">
             <h2 className="text-[22px] font-semibold tracking-[-0.025em]">Personal details</h2>
             <p className="mt-2 text-sm text-[#5D5F5D]">The information shown across your workspace.</p>
             <div className="mt-8 divide-y divide-[#D8DAD8]">
-              <div className="py-5 first:pt-0"><label htmlFor="profile-name" className="text-xs text-[#5D5F5D]">Full name</label>{isEditing ? <input id="profile-name" value={editForm.name} onChange={(event) => setEditForm((current) => ({ ...current, name: event.target.value }))} className="mt-2 h-12 w-full rounded-[12px] border border-[#8B8D8B] bg-white px-4 text-base outline-none focus:border-[#163300] focus:ring-1 focus:ring-[#163300]" /> : <p className="mt-1 font-semibold">{profile.name || "Not provided"}</p>}</div>
+              <div className="py-5 first:pt-0"><label htmlFor="profile-name" className="text-xs text-[#5D5F5D]">Full name</label>{isEditing ? <input id="profile-name" value={editForm.name} onChange={(event) => setEditForm((current) => ({ ...current, name: event.target.value }))} className="mt-2 h-12 w-full rounded-[12px] border border-[#8B8D8B] bg-white px-4 text-base outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222]" /> : <p className="mt-1 font-semibold">{profile.name || "Not provided"}</p>}</div>
               <div className="py-5"><p className="text-xs text-[#5D5F5D]">Email address</p><p className="mt-1 break-all font-semibold">{profile.email || "Not provided"}</p></div>
               <div className="py-5"><p className="text-xs text-[#5D5F5D]">Authentication</p><p className="mt-1 font-semibold">Neon Auth</p><p className="mt-1 text-xs text-[#5D5F5D]">Email/password or GitHub</p></div>
               <div className="pt-5"><p className="text-xs text-[#5D5F5D]">Member since</p><p className="mt-1 font-semibold">{formatDate(profile.createdAt)}</p></div>
@@ -285,7 +285,7 @@ export default function ProfileComponent() {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF4F3] text-[#8F1D18]"><AlertCircle className="h-6 w-6" /></span>
             <h2 id="delete-account-title" className="mt-6 text-[24px] font-semibold tracking-[-0.03em]">Delete your account?</h2>
             <p className="mt-3 text-sm leading-6 text-[#5D5F5D]">This permanently deletes your monitors and incident data. This action cannot be undone.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-end"><button onClick={() => setShowDeleteModal(false)} disabled={isDeleting} className="h-11 rounded-full bg-[#F2F4F2] px-5 text-sm font-semibold text-[#163300]">Cancel</button><button onClick={confirmDelete} disabled={isDeleting} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#D92D20] px-5 text-sm font-semibold text-white disabled:opacity-50">{isDeleting ? <Loader className="h-4 w-4 animate-spin" /> : <Trash className="h-4 w-4" />} Delete permanently</button></div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-end"><button onClick={() => setShowDeleteModal(false)} disabled={isDeleting} className="h-11 rounded-full bg-[#f7f7f7] px-5 text-sm font-semibold text-[#222222]">Cancel</button><button onClick={confirmDelete} disabled={isDeleting} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#D92D20] px-5 text-sm font-semibold text-white disabled:opacity-50">{isDeleting ? <Loader className="h-4 w-4 animate-spin" /> : <Trash className="h-4 w-4" />} Delete permanently</button></div>
           </div>
         </div>
       )}

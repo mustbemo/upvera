@@ -7,7 +7,7 @@ import { FeatureGrid } from "./FeatureGrid";
 
 export function Home() {
   return (
-    <main className="w-full overflow-hidden bg-white text-[#0E0F0C]">
+    <main className="apple-surface w-full overflow-x-clip bg-white text-[#1D1D1F]">
       <HeroSection />
       <LivePreviewMockup />
       <HowItWorks />

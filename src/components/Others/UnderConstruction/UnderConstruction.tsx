@@ -5,7 +5,7 @@ import { Wrench01Icon as Wrench, Clock01Icon as Clock, Settings01Icon as Constru
 
 export default function UnderConstruction() {
   return (
-    <div className="signal-grid flex min-h-screen items-center justify-center bg-[#F4F7F2] p-4 py-50 text-[#163300]">
+    <div className="signal-grid flex min-h-screen items-center justify-center bg-[#f9f7f7] p-4 py-50 text-[#222222]">
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -25,7 +25,7 @@ export default function UnderConstruction() {
           }}
           className="mb-8"
         >
-          <Construction className="mx-auto h-24 w-24 text-[#49A010]" />
+          <Construction className="mx-auto h-24 w-24 text-[#0071E3]" />
         </motion.div>
 
         {/* Title */}
@@ -33,7 +33,7 @@ export default function UnderConstruction() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-6 font-heading text-4xl font-bold text-[#163300] md:text-6xl"
+          className="mb-6 font-heading text-4xl font-bold text-[#222222] md:text-6xl"
         >
           Under Construction
         </motion.h1>
@@ -43,7 +43,7 @@ export default function UnderConstruction() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mb-8 text-lg leading-relaxed text-[#56705D] md:text-xl"
+          className="mb-8 text-lg leading-relaxed text-[#666666] md:text-xl"
         >
           We&lsquo;re working hard to bring you something amazing! 
           <br />
@@ -57,12 +57,12 @@ export default function UnderConstruction() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="flex justify-center items-center gap-6 mb-8"
         >
-          <div className="flex items-center gap-2 text-[#56705D]">
-            <Wrench className="w-5 h-5 text-[#49A010]" />
+          <div className="flex items-center gap-2 text-[#666666]">
+            <Wrench className="w-5 h-5 text-[#0071E3]" />
             <span className="text-sm">Building</span>
           </div>
-          <div className="flex items-center gap-2 text-[#56705D]">
-            <Clock className="w-5 h-5 text-[#49A010]" />
+          <div className="flex items-center gap-2 text-[#666666]">
+            <Clock className="w-5 h-5 text-[#0071E3]" />
             <span className="text-sm">Coming Soon</span>
           </div>
         </motion.div>
@@ -74,7 +74,7 @@ export default function UnderConstruction() {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="mb-8"
         >
-          <div className="h-3 w-full overflow-hidden rounded-full bg-[#DCE7DA]">
+          <div className="h-3 w-full overflow-hidden rounded-full bg-[#f1dce1]">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: "65%" }}
@@ -83,10 +83,10 @@ export default function UnderConstruction() {
                 delay: 1,
                 ease: "easeOut"
               }}
-              className="h-full rounded-full bg-linear-to-r from-[#163300] to-[#9FE870]"
+              className="h-full rounded-full bg-linear-to-r from-[#222222] to-[#0071E3]"
             />
           </div>
-          <p className="mt-2 text-sm text-[#6B826F]">65% Complete</p>
+          <p className="mt-2 text-sm text-[#767676]">65% Complete</p>
         </motion.div>
 
         {/* Contact Info */}
@@ -94,14 +94,14 @@ export default function UnderConstruction() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
-          className="mx-auto max-w-md rounded-2xl border border-[#D5E1D3] bg-white p-6 shadow-[0_18px_45px_rgba(22,51,0,.08)]"
+          className="mx-auto max-w-md rounded-2xl border border-[#E5E5EA] bg-white p-6 shadow-[0_18px_45px_rgba(34,34,34,.08)]"
         >
-          <p className="mb-4 text-[#294F36]">
+          <p className="mb-4 text-[#3f3f3f]">
             Need immediate assistance?
           </p>
           <a
             href="mailto:info@zerophotography.com"
-            className="inline-flex items-center rounded-full bg-[#9FE870] px-6 py-3 font-semibold text-[#163300] transition-all hover:scale-105 hover:bg-[#8FE15F]"
+            className="inline-flex items-center rounded-full bg-[#0071E3] px-6 py-3 font-semibold text-white transition-all hover:scale-105 hover:bg-[#0077ED]"
           >
             Contact Us
           </a>
@@ -118,7 +118,7 @@ export default function UnderConstruction() {
             repeat: Infinity,
             repeatType: "reverse"
           }}
-          className="absolute top-1/4 left-1/4 text-[#49A010]/20"
+          className="absolute top-1/4 left-1/4 text-[#0071E3]/20"
         >
           <Wrench className="w-8 h-8" />
         </motion.div>
@@ -133,7 +133,7 @@ export default function UnderConstruction() {
             repeatType: "reverse",
             delay: 1
           }}
-          className="absolute bottom-1/4 right-1/4 text-[#49A010]/20"
+          className="absolute bottom-1/4 right-1/4 text-[#0071E3]/20"
         >
           <Construction className="w-6 h-6" />
         </motion.div>

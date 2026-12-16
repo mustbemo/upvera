@@ -48,7 +48,7 @@ export default function FeedbackButton() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 p-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 z-40 group flex items-center justify-center cursor-pointer"
+        className="fixed bottom-6 right-6 p-4 bg-rose-500 hover:bg-rose-600 text-white rounded-full shadow-lg shadow-rose-500/20 transition-all hover:scale-105 z-40 group flex items-center justify-center cursor-pointer"
         aria-label="Give Feedback"
       >
         <MessageAdd01Icon className="w-6 h-6" />
@@ -59,15 +59,15 @@ export default function FeedbackButton() {
 
       {isOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#ffffff] border border-[#D5E1D3] w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between p-5 border-b border-[#D5E1D3] bg-white">
-              <h2 className="text-lg font-bold text-[#163300] flex items-center gap-2">
-                <MessageAdd01Icon className="w-5 h-5 text-[#2F7212]" />
+          <div className="bg-[#ffffff] border border-[#E5E5EA] w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between p-5 border-b border-[#E5E5EA] bg-white">
+              <h2 className="text-lg font-bold text-[#222222] flex items-center gap-2">
+                <MessageAdd01Icon className="w-5 h-5 text-[#0071E3]" />
                 Share Your Feedback
               </h2>
               <button
                 onClick={() => setIsOpen(false)}
-                className="text-[#56705D] hover:text-[#163300] p-1 rounded-lg hover:bg-[#EDF5EA] transition-colors cursor-pointer"
+                className="text-[#666666] hover:text-[#222222] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors cursor-pointer"
               >
                 <XIcon className="w-5 h-5" />
               </button>
@@ -75,13 +75,13 @@ export default function FeedbackButton() {
             
             <form onSubmit={handleSubmit} className="p-5 space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#56705D] uppercase tracking-wider">
+                <label className="text-xs font-semibold text-[#666666] uppercase tracking-wider">
                   Feedback Type
                 </label>
                 <select
                   value={formData.type}
                   onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                  className="w-full bg-[#EAF3E7] border border-[#D5E1D3] rounded-xl px-4 py-2.5 text-sm text-[#294F36] focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all appearance-none"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-4 py-2.5 text-sm text-[#3f3f3f] focus:outline-none focus:border-[#0071E3]/50 focus:ring-1 focus:ring-[#0071E3]/50 transition-all appearance-none"
                 >
                   <option value="FEATURE">Feature Request</option>
                   <option value="BUG">Bug Report</option>
@@ -90,7 +90,7 @@ export default function FeedbackButton() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#56705D] uppercase tracking-wider">
+                <label className="text-xs font-semibold text-[#666666] uppercase tracking-wider">
                   Title
                 </label>
                 <input
@@ -98,13 +98,13 @@ export default function FeedbackButton() {
                   placeholder="What's this about?"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full bg-[#EAF3E7] border border-[#D5E1D3] rounded-xl px-4 py-2.5 text-sm text-[#294F36] focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all placeholder:text-[#728776]"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-4 py-2.5 text-sm text-[#3f3f3f] focus:outline-none focus:border-[#0071E3]/50 focus:ring-1 focus:ring-[#0071E3]/50 transition-all placeholder:text-[#858585]"
                   required
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#56705D] uppercase tracking-wider">
+                <label className="text-xs font-semibold text-[#666666] uppercase tracking-wider">
                   Description
                 </label>
                 <textarea
@@ -112,7 +112,7 @@ export default function FeedbackButton() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   rows={4}
-                  className="w-full bg-[#EAF3E7] border border-[#D5E1D3] rounded-xl px-4 py-3 text-sm text-[#294F36] focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all placeholder:text-[#728776] resize-none"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-4 py-3 text-sm text-[#3f3f3f] focus:outline-none focus:border-[#0071E3]/50 focus:ring-1 focus:ring-[#0071E3]/50 transition-all placeholder:text-[#858585] resize-none"
                   required
                 />
               </div>
@@ -121,7 +121,7 @@ export default function FeedbackButton() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 px-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm rounded-xl transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(16,185,129,0.5)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3 px-4 bg-gradient-to-r from-rose-500 to-rose-700 hover:from-rose-400 hover:to-rose-600 text-white font-bold text-sm rounded-xl transition-all shadow-[0_0_15px_rgba(244,63,94,0.3)] hover:shadow-[0_0_25px_rgba(244,63,94,0.5)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? "Submitting..." : "Submit Feedback"}
                 </button>

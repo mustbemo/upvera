@@ -18,18 +18,18 @@ export default function Error({
 
   return (
     <div className="min-h-[80vh] flex flex-col items-center justify-center p-4">
-      <div className="max-w-md w-full glass-panel border border-[#C8DDBD] rounded-2xl p-8 text-center space-y-6 relative overflow-hidden bg-[#EEF5EB] backdrop-blur-md">
+      <div className="max-w-md w-full glass-panel border border-[#CFE4FF] rounded-2xl p-8 text-center space-y-6 relative overflow-hidden bg-[#F5F5F7] backdrop-blur-md">
         <div className="absolute top-0 left-0 w-full h-1 bg-red-500/50"></div>
         
         <div className="flex justify-center">
-          <div className="w-16 h-16 bg-[#EAF6E3] rounded-full flex items-center justify-center">
+          <div className="w-16 h-16 bg-[#F0F7FF] rounded-full flex items-center justify-center">
             <AlertCircle className="w-8 h-8 text-red-500" />
           </div>
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold text-[#163300] tracking-tight">Something went wrong!</h2>
-          <p className="text-[#56705D] text-sm">
+          <h2 className="text-2xl font-bold text-[#222222] tracking-tight">Something went wrong!</h2>
+          <p className="text-[#666666] text-sm">
             We experienced an unexpected error. Our team has been notified.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function Error({
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
           <button
             onClick={() => reset()}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
             Try again
@@ -45,7 +45,7 @@ export default function Error({
           
           <Link
             href="/"
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#E2ECE0] hover:bg-[#D6E4D2] text-[#163300] font-medium text-sm transition-all flex items-center justify-center"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#f7e8eb] hover:bg-[#efdae0] text-[#222222] font-medium text-sm transition-all flex items-center justify-center"
           >
             Go to Home
           </Link>

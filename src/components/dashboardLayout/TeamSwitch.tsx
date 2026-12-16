@@ -43,10 +43,10 @@ export function TeamSwitcher({
       showCancelButton: true,
       confirmButtonText: "Log Out",
       cancelButtonText: "Cancel",
-      confirmButtonColor: "#163300",
+      confirmButtonColor: "#222222",
       cancelButtonColor: "#6B7280",
       background: "#FFFFFF",
-      color: "#163300",
+      color: "#222222",
     });
 
     if (result.isConfirmed) {
@@ -64,8 +64,8 @@ export function TeamSwitcher({
       <SidebarMenu>
         <SidebarMenuItem>
           <Link href={"/"} className="flex h-[112px] items-center gap-2 px-4">
-            <span aria-hidden="true" className="text-[28px] font-bold leading-none text-[#163300]">↗</span>
-            <span className="text-[24px] font-bold tracking-[-0.045em] text-[#163300]">Upvera</span>
+            <span aria-hidden="true" className="text-[28px] font-bold leading-none text-[#222222]">↗</span>
+            <span className="text-[24px] font-bold tracking-[-0.045em] text-[#222222]">Upvera</span>
           </Link>
         </SidebarMenuItem>
       </SidebarMenu>
@@ -78,7 +78,7 @@ export function TeamSwitcher({
             <AvatarFallback>{displayFallback}</AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-[#163300]">
+            <p className="truncate text-xs font-semibold text-[#222222]">
               {displayName}
             </p>
             <p className="truncate text-[11px] text-[#8A8D91]">
@@ -90,7 +90,7 @@ export function TeamSwitcher({
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleLogoutClick}
-              className="h-11 justify-start gap-3 rounded-full bg-transparent px-4 text-sm font-medium text-[#5D5F5D] hover:bg-[#F2F4F2] hover:text-[#163300]"
+              className="h-11 justify-start gap-3 rounded-full bg-transparent px-4 text-sm font-medium text-[#5D5F5D] hover:bg-[#f7f7f7] hover:text-[#222222]"
             >
               <LogOut className="w-4 h-4" />
               <span>Log out</span>
